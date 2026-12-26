@@ -1,0 +1,30 @@
+<template>
+<style>
+@font-face{font-family:'LG';font-weight:400;src:url('assets/fonts/league-gothic-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Pop';font-weight:500;src:url('assets/fonts/poppins-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Pop';font-weight:600;src:url('assets/fonts/poppins-latin-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Pop';font-weight:700;src:url('assets/fonts/poppins-latin-700-normal.woff2') format('woff2');}
+@font-face{font-family:'Pop';font-weight:800;src:url('assets/fonts/poppins-latin-800-normal.woff2') format('woff2');}
+:root{--crimson:#E0305C;--ivory:#FFF4E6;--gold:#F0BC5E;--ink:rgba(16,12,17,.80)}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;font-family:'Pop';color:var(--ivory)}
+.zone{position:absolute;left:120px;top:288px;width:720px;height:200px;display:flex;align-items:center;justify-content:center}
+.card{background:var(--ink);border:1.5px solid rgba(255,244,230,.16);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.45);padding:24px 34px;width:100%}
+.k{font-weight:600;font-size:30px;color:var(--gold);line-height:1.2}
+.h{font-family:'LG';font-size:92px;line-height:.98;text-transform:uppercase;letter-spacing:.01em}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tanya-z{gap:20px}.tt{flex:1;height:150px;border-radius:26px;display:grid;place-items:center;font-family:'LG';font-size:80px;line-height:1;text-transform:uppercase;text-align:center;background:var(--ink);border:3px solid rgba(255,244,230,.2);padding-top:8px;white-space:nowrap}#tanya-b{flex:1.45}.on{position:absolute;inset:-3px;border-radius:26px;border:5px solid var(--gold);opacity:0}.tt{position:relative}
+</style>
+<div id="root" data-composition-id="tanya" data-width="1080" data-height="1920">
+<div class="zone" id="tanya-z"><div class="tt" id="tanya-a">Relevan<i class="on" id="tanya-ao"></i></div><div class="tt" id="tanya-b">Tidak relevan<i class="on" id="tanya-bo"></i></div></div>
+</div>
+<script>
+(() => {
+const tl = gsap.timeline({ paused: true });
+const at = t => +(t - 46.9).toFixed(3); // masa filem -> masa babak
+tl.fromTo("#tanya-a",{opacity:0,scale:.55},{opacity:1,scale:1,duration:.38,ease:"back.out(1.5)"},at(47.1));tl.fromTo("#tanya-b",{opacity:0,scale:.55},{opacity:1,scale:1,duration:.38,ease:"back.out(1.5)"},at(48.05));tl.set("#tanya-ao",{opacity:1},at(47.3));tl.set("#tanya-ao",{opacity:0},at(48.2));tl.set("#tanya-bo",{opacity:1},at(48.2));tl.set("#tanya-bo",{opacity:0},at(48.85));tl.set("#tanya-ao",{opacity:1},at(48.85));tl.set("#tanya-ao",{opacity:0},at(49.15));tl.set("#tanya-bo",{opacity:1},at(49.15));tl.set("#tanya-bo",{opacity:0},at(49.45));tl.set("#tanya-ao",{opacity:1},at(49.45));
+tl.to("#tanya-z",{opacity:0,y:-18,duration:.22,ease:"power2.in"},2.81);
+window.__timelines["tanya"] = tl;
+})();
+</script>
+</template>
