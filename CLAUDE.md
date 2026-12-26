@@ -58,3 +58,4 @@ Hanya bersihkan bunyi bising; jangan ubah kelajuan atau tiru suara.
   `kiraan` (nombor dalam TEKS dikira naik), `butang` (butang ajakan pada sebutan sesuatu perkataan)
 - Teks hook dan butang mesti datang daripada tajuk atau skrip
 - Perlu juga `pip install onnxruntime` untuk hook
+- Thumbnail: `python3 scripts/thumbnail.py skrip/videoNN.json` (medan `thumbnail`). Beri caption bersama tepat 5 hashtag dalam blok kod.

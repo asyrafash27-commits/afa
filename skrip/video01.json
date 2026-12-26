@@ -1,7 +1,7 @@
 {
   "output": "video01.mp4",
   "tajuk": "Jom ke Brunei!",
-  "kapsyen": "Perjalanan ilmu bermula! #CikguOsman #PendidikanKhas #Brunei #QIU",
+  "kapsyen": "Perjalanan ilmu bermula! #CikguOsman #PendidikanKhas #Brunei #QIU #LawatanAkademik",
   "rakaman": "suara01.wav",
   "jeda": {
     "ayat": 1.0,
@@ -23,6 +23,18 @@
       "1029-092043",
       "1028-070623"
     ]
+  },
+  "thumbnail": {
+    "skala": 0.72,
+    "kepala": [
+      0.383,
+      0.372
+    ],
+    "baris": [
+      "Educational Visit to",
+      "Brunei Darussalam"
+    ],
+    "tarikh": "27–31 Okt 2026"
   },
   "babak": [
     {

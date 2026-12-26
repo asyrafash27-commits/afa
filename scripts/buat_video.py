@@ -493,4 +493,5 @@ def main():
     print("Siap:", out, "\nKAPSYEN:", spec["kapsyen"])
 
 
-main()
+if __name__ == "__main__":
+    main()

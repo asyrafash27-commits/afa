@@ -1,0 +1,60 @@
+"""Thumbnail TikTok 1080x1920. Guna: python3 scripts/thumbnail.py skrip/video01.json
+Semua teks dalam y 240-1680 supaya selamat pada grid profil 3:4."""
+import json, sys
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+from buat_video import H, RED, ROOT, W, WHITE, YELLOW, cutout, fetch, font
+
+spec = json.loads(Path(sys.argv[1]).read_text())
+hook, th = spec["hook"], spec["thumbnail"]
+code = hook["gambar"]
+im = fetch([code])[code]
+alpha = cutout(im, code).point(lambda v: max(0, min(255, round((v - 120) * 255 / 110))))
+k, (fx, fy), (px, py) = th["skala"], th["kepala"], (540, 745)       # puncak kepala (0-1) diletak pada px,py
+size = (round(im.width * k), round(im.height * k))
+pos = (round(px - fx * size[0]), round(py - fy * size[1]))
+big, mask = im.resize(size, Image.LANCZOS), alpha.resize(size, Image.LANCZOS)
+
+card = Image.new("RGB", (W, H))
+card.paste(big, pos)
+card = ImageEnhance.Brightness(card.filter(ImageFilter.GaussianBlur(9))).enhance(0.55).convert("RGBA")
+glow = Image.new("RGBA", (W, H))
+ImageDraw.Draw(glow).ellipse((90, 420, 990, 1500), fill=(255, 214, 130, 80))
+card.alpha_composite(glow.filter(ImageFilter.GaussianBlur(140)))
+
+d = ImageDraw.Draw(card)
+f = font(400, 100, "league-gothic")
+f = font(400, int(100 * 1000 / f.getlength(hook["besar"])), "league-gothic")
+base = 850
+d.text((W / 2, base), hook["besar"], font=f, fill=YELLOW, anchor="ms", stroke_width=6, stroke_fill=(30, 10, 20))
+top = base + f.getbbox(hook["besar"], anchor="ls")[1]
+g = font(400, 165, "league-gothic")
+tag = Image.new("RGBA", (round(g.getlength(hook["atas"])) + 90, 180), (*RED, 255))
+ImageDraw.Draw(tag).text((tag.width / 2, 92), hook["atas"], font=g, fill=WHITE, anchor="mm")
+tag = tag.rotate(3, expand=True, resample=Image.BICUBIC)
+card.alpha_composite(tag, ((W - tag.width) // 2, max(245, round(top - tag.height + 6))))
+
+fg = Image.new("RGBA", (W, H))
+fg.paste(big, pos, mask)
+shadow = Image.new("RGBA", (W, H))
+shadow.paste((0, 0, 0, 170), (0, 0), fg.getchannel("A"))
+card.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(22)))
+card.alpha_composite(fg)
+
+fade = Image.new("L", (1, H))
+for y in range(H):
+    fade.putpixel((0, y), round(235 * max(0, min(1, (y - 1180) / 330))))
+card.paste((16, 12, 17, 255), (0, 0), fade.resize((W, H)))
+d = ImageDraw.Draw(card)
+y = 1355
+for n, line in enumerate(th["baris"]):
+    f = font(800, 84)
+    d.text((W / 2, y), line, font=f, fill=WHITE if n == 0 else YELLOW, anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
+    y += 98
+f = font(800, 56)
+w = f.getlength(th["tarikh"]) + 90
+d.rounded_rectangle((W / 2 - w / 2, y - 22, W / 2 + w / 2, y + 74), 48, fill=RED)
+d.text((W / 2, y + 26), th["tarikh"], font=f, fill=WHITE, anchor="mm")
+out = ROOT / "output" / (Path(spec["output"]).stem + "-thumbnail.jpg")
+card.convert("RGB").save(out, quality=95)
+print(out)
