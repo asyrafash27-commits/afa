@@ -19,7 +19,12 @@ VOICE = "ms-MY-OsmanNeural"
 LEAD, TAIL, END_HOLD, FADE = 0.6, 0.9, 2.0, 0.6   # saat
 PHOTO_CY, TITLE_CY, SUB_CY = 915, 345, 1425        # zon selamat TikTok
 TEXT_W = 860
-YELLOW, WHITE = (255, 214, 10), (255, 255, 255)
+YELLOW, WHITE, RED = (255, 214, 10), (255, 255, 255), (224, 48, 92)
+SFX = ROOT / ".claude/skills/abah/assets/sfx"
+ONSET = json.loads((ROOT / ".claude/skills/abah/scripts/sfx_onset.json").read_text())
+clamp = lambda x: max(0.0, min(1.0, x))
+ease = lambda x: 1 - (1 - clamp(x)) ** 3                       # laju kemudian perlahan
+back = lambda x: 1 + 2.7 * (clamp(x) - 1) ** 3 + 1.7 * (clamp(x) - 1) ** 2   # terlajak sedikit
 
 
 # ---------- gambar ----------
@@ -67,28 +72,92 @@ class Photo:
         self.im = np.asarray(im)
         self.mask = np.full(self.im.shape[:2], 255, np.uint8)
 
-    def frame(self, p):
+    def frame(self, p, e=9.0, side=1):
+        """p: kemajuan zum 0-1; e: saat sejak gambar masuk (animasi masuk); side: arah masuk."""
         h, w = self.im.shape[:2]
         if self.wide:
-            s = 0.93 + 0.07 * p                       # membesar hingga lebar penuh, tepi tidak terpotong
-            tx, ty = W / 2 - s * w / 2, PHOTO_CY - s * h / 2
+            k = ease(e / 0.5)
+            s = (0.90 + 0.10 * p) * (0.86 + 0.14 * back(e / 0.5))
+            ang = np.radians(5 * side * (1 - k))
+            cx, cy = W / 2 + side * 420 * (1 - k), PHOTO_CY
+            c, n = s * np.cos(ang), s * np.sin(ang)
+            M = np.float32([[c, -n, cx - c * w / 2 + n * h / 2], [n, c, cy - n * w / 2 - c * h / 2]])
         else:
-            s = 1 + 0.06 * p
+            s = 1 + 0.08 * p + 0.10 * (1 - ease(e / 0.5))
             tx = min(0, max(W - s * w, W / 2 - s * w * self.focus_x))
-            ty = -(s - 1) * h * 0.38                  # zoom berpusat dekat muka
-        M = np.float32([[s, 0, tx], [0, s, ty]])
-        fg = cv2.warpAffine(self.im, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            M = np.float32([[s, 0, tx], [0, s, -(s - 1) * h * 0.38]])      # zoom berpusat dekat muka
         if not self.wide:
-            return fg
+            return cv2.warpAffine(self.im, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        z = 1.08 + 0.10 * p                                                # latar kabur bergerak perlahan
+        B = np.float32([[z, 0, -(z - 1) * W * (0.5 + 0.4 * side * (p - 0.5))], [0, z, -(z - 1) * H / 2]])
+        out = cv2.warpAffine(self.bg, B, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        fg = cv2.warpAffine(self.im, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         a = cv2.warpAffine(self.mask, M, (W, H), flags=cv2.INTER_LINEAR)[..., None].astype(np.uint16)
-        return ((fg * a + self.bg * (255 - a)) // 255).astype(np.uint8)
+        return ((fg * a + out * (255 - a)) // 255).astype(np.uint8)
+
+
+def cutout(im, code):
+    """Alpha subjek (model ISNet) untuk meletak tulisan di belakang kepala."""
+    png = CACHE / f"{code}-alpha.png"
+    if not png.exists():
+        import onnxruntime
+        model = CACHE / "isnet.onnx"
+        if not model.exists():
+            urllib.request.urlretrieve(
+                "https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx", model)
+        net = onnxruntime.InferenceSession(str(model), providers=["CPUExecutionProvider"])
+        x = np.asarray(im.resize((1024, 1024), Image.LANCZOS), np.float32) / 255 - 0.5
+        y = net.run(None, {net.get_inputs()[0].name: x.transpose(2, 0, 1)[None]})[0][0, 0]
+        y = (y - y.min()) / (y.max() - y.min())
+        Image.fromarray((y * 255).astype(np.uint8)).resize(im.size, Image.LANCZOS).save(png)
+    return Image.open(png)
+
+
+class Hook:
+    """Tulisan gergasi di belakang kepala; sudah kelihatan pada bingkai pertama."""
+    def __init__(self, photo, alpha, small, big):
+        self.ph = photo
+        h, w = photo.im.shape[:2]
+        a = np.asarray(alpha.resize((w, h), Image.LANCZOS))
+        a = np.clip((a.astype(np.float32) - 120) / 110, 0, 1) * 255   # buang pinggir kabur
+        self.a, self.punch = a.astype(np.uint8), 1e9
+        far = cv2.GaussianBlur(photo.im, (0, 0), 7).astype(np.float32)
+        self.far = (far * np.array([0.52, 0.56, 0.66])).astype(np.uint8)     # latar gelap dan kabur
+        f = font(400, 100, "league-gothic")
+        f = font(400, int(100 * 1010 / f.getlength(big)), "league-gothic")
+        txt = Image.new("RGBA", (W, H))
+        d = ImageDraw.Draw(txt)
+        d.text((W / 2, 800), big, font=f, fill=(*YELLOW, 255), anchor="ms", stroke_width=4, stroke_fill=(30, 10, 20))
+        top = 800 - f.getbbox(big, anchor="ls")[1] * -1
+        g = font(400, 150, "league-gothic")
+        tag = Image.new("RGBA", (round(g.getlength(small)) + 90, 180))
+        ImageDraw.Draw(tag).rectangle((0, 0, *tag.size), fill=(*RED, 255))
+        ImageDraw.Draw(tag).text((tag.width / 2, 92), small, font=g, fill=WHITE, anchor="mm")
+        tag = tag.rotate(3, expand=True, resample=Image.BICUBIC)
+        txt.alpha_composite(tag, ((W - tag.width) // 2, max(130, round(top - tag.height - 12))))
+        t = np.asarray(txt)
+        self.txt = cv2.merge([t[..., :3] * (t[..., 3:] > 0), t[..., 3]])
+
+    def frame(self, p, e, side=1):
+        h, w = self.ph.im.shape[:2]
+        s = 1.0 + 0.07 * p + 0.05 * (1 - ease(e / 0.35)) + 0.10 * ease((e - self.punch) / 0.3)
+        tx = min(0, max(W - s * w, W / 2 - s * w * self.ph.focus_x))
+        M = np.float32([[s, 0, tx], [0, s, -(s - 1) * h * 0.38]])
+        go = lambda im, m: cv2.warpAffine(im, m, (W, H), flags=cv2.INTER_LINEAR)
+        k = 1 - 0.10 * (1 - back(e / 0.35)) + 0.015 * p
+        T = go(self.txt, np.float32([[k, 0, W / 2 * (1 - k)], [0, k, 620 * (1 - k)]]))
+        out = go(self.far, M).astype(np.float32)
+        ta = T[..., 3:].astype(np.float32) / 255
+        out += (T[..., :3] - out) * ta
+        out += (go(self.ph.im, M) - out) * (go(self.a, M)[..., None].astype(np.float32) / 255)
+        return out.clip(0, 255).astype(np.uint8)
 
 
 # ---------- teks ----------
-def font(weight, size):
-    ttf = CACHE / f"poppins-{weight}.ttf"
+def font(weight, size, family="poppins"):
+    ttf = CACHE / f"{family}-{weight}.ttf"
     if not ttf.exists():
-        f = TTFont(ROOT / f"ppd-video/assets/fonts/poppins-latin-{weight}-normal.woff2")
+        f = TTFont(ROOT / f"ppd-video/assets/fonts/{family}-latin-{weight}-normal.woff2")
         f.flavor = None
         f.save(ttf)
     return ImageFont.truetype(str(ttf), size)
@@ -113,10 +182,15 @@ def layer(lines, fnt, cy, colours, stroke):
     return y0, out[..., :3], out[..., 3:] / 255
 
 
-def paste(frame, lay, opacity):
+def paste(frame, lay, opacity, scale=1.0):
     if opacity <= 0:
         return
     y, rgb, a = lay
+    if abs(scale - 1) > 0.004:
+        h = rgb.shape[0]
+        M = np.float32([[scale, 0, W / 2 * (1 - scale)], [0, scale, h / 2 * (1 - scale)]])
+        rgb = cv2.warpAffine(rgb, M, (W, h))
+        a = cv2.warpAffine(a, M, (W, h))[..., None]
     a = a * min(1, opacity)
     part = frame[y:y + rgb.shape[0]]
     part[:] = (rgb * a + part * (1 - a)).astype(np.uint8)
@@ -138,7 +212,41 @@ def title(text):
         lines = [text.split()] if one else wrap(text.split(), f)
         if max(f.getlength(" ".join(l)) for l in lines) <= TEXT_W:
             break
-    return layer(lines, f, TITLE_CY, [WHITE] * 20, 5)
+    n = sum(map(len, lines))
+    gold = [i >= n - len(lines[-1]) if len(lines) > 1 else any(c.isdigit() for c in w) for i, w in enumerate(text.split())]
+    bar_y = round(TITLE_CY + size * 1.22 * len(lines) / 2 + 12)
+    bar_w = max(f.getlength(" ".join(l)) for l in lines) * 0.5
+    return layer(lines, f, TITLE_CY, [YELLOW if g else WHITE for g in gold], 5), bar_y, bar_w
+
+
+def pill(text, cy):
+    """Butang ajakan (CTA) merah."""
+    f = font(800, 64)
+    w = f.getlength(text) + 110
+    im = Image.new("RGBA", (W, 190))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((W / 2 - w / 2, 35, W / 2 + w / 2, 155), 60, fill=(*RED, 255), outline=WHITE, width=5)
+    d.text((W / 2, 95), text, font=f, fill=WHITE, anchor="mm")
+    x = np.asarray(im).astype(np.float32)
+    return cy - 95, x[..., :3], x[..., 3:] / 255
+
+
+class Dust:
+    """Titik cahaya keemasan yang terapung perlahan."""
+    def __init__(self, n=22):
+        g = np.random.default_rng(3)
+        self.d = [(g.uniform(0, W), g.uniform(0, H), g.uniform(18, 55), g.uniform(-14, 14), g.uniform(0, 6.3), int(g.uniform(7, 20))) for _ in range(n)]
+        self.im = {}
+        for *_, r in self.d:
+            y, x = np.mgrid[-r:r + 1, -r:r + 1]
+            self.im[r] = (np.clip(1 - np.hypot(x, y) / r, 0, 1) ** 1.6)[..., None] * np.array([255, 214, 130]) * 0.42
+
+    def draw(self, frame, now):
+        for x, y, vy, vx, ph, r in self.d:
+            cx = int((x + vx * now) % (W - 2 * r - 2)) + r
+            cy = int((y - vy * now) % (H - 2 * r - 2)) + r
+            part = frame[cy - r:cy + r + 1, cx - r:cx + r + 1]
+            part[:] = np.minimum(255, part + self.im[r] * (0.6 + 0.4 * np.sin(now * 2 + ph))).astype(np.uint8)
 
 
 # ---------- suara ----------
@@ -230,7 +338,7 @@ def subtitles(words, t0, t_end):
         lines = wrap([w[2] for w in group], f)
         for i, w in enumerate(group):
             lay = layer(lines, f, SUB_CY, [YELLOW if j == i else WHITE for j in range(len(group))], 6)
-            out.append((t0 + w[0], t0 + (group[i + 1][0] if i + 1 < len(group) else end), lay))
+            out.append((t0 + w[0], t0 + (group[i + 1][0] if i + 1 < len(group) else end), lay, t0 + group[0][0]))
     return out
 
 
@@ -238,7 +346,10 @@ def subtitles(words, t0, t_end):
 def main():
     spec = json.loads(Path(sys.argv[1]).read_text())
     stem, rate = Path(spec["output"]).stem, spec.get("kelajuan", "+0%")
-    photos = fetch(list(dict.fromkeys(c for b in spec["babak"] for c in b["gambar"])))
+    hook = spec.get("hook")
+    photos = fetch(list(dict.fromkeys([c for b in spec["babak"] for c in b["gambar"]] + ([hook["gambar"]] if hook else []))))
+    focus = lambda c: spec.get("fokus_x", {}).get(c, 0.5)
+    sfx, count, cta, flash = [], None, None, []
     gap, lead = spec.get("jeda", {}), LEAD
     tail, hold = gap.get("babak", TAIL), gap.get("akhir", END_HOLD)
     if "rakaman" in spec:
@@ -265,9 +376,35 @@ def main():
         for j in range(1, k):
             pool = starts if len(starts) >= k - 1 else [w[0] for w in words[1:]]
             cuts.append(t + lead - 0.2 + min(pool, key=lambda s: abs(s - dur * j / k)))
-        for c, a, z in zip(b["gambar"], cuts, cuts[1:] + [t + dur]):
-            shots.append((a, z, Photo(photos[c], spec.get("fokus_x", {}).get(c, 0.5))))
-        titles.append((t, t + dur, title(b["teks"])))
+        t_title = t
+        if n == 0 and hook:                            # hook, kemudian imbasan pantas, kemudian gambar babak 1
+            wi = hook["sehingga_perkataan"]
+            end = t + lead + words[wi][0] - 0.15
+            code, quick = hook["gambar"], hook.get("imbasan", [])
+            q0 = end - 0.22 * len(quick)
+            shots.append((0, q0, Hook(Photo(photos[code], focus(code)), cutout(photos[code], code), hook["atas"], hook["besar"])))
+            shots[0][2].punch = lead + words[1][0]
+            sfx += [("whoosh-short", lead + words[1][0], 0.3), ("impact-bass-1", 0.06, 0.55), ("whoosh", q0, 0.35)]
+            for q, c in enumerate(quick):
+                shots.append((q0 + 0.22 * q, q0 + 0.22 * (q + 1), Photo(photos[c], focus(c))))
+                sfx.append(("click-soft", q0 + 0.22 * q, 0.5))
+            cuts[0] = t_title = end
+        for q, (c, a, z) in enumerate(zip(b["gambar"], cuts, cuts[1:] + [t + dur])):
+            shots.append((a, z, Photo(photos[c], focus(c))))
+            if a > 0:
+                sfx.append(("whoosh" if q == 0 else "whoosh-short", a, 0.4))
+                flash += [a] if q == 0 else []
+        titles.append((t_title, t + dur, title(b["teks"])))
+        sfx.append(("impact-bass-2" if n == 0 and hook else "pop", t_title + 0.15, 0.35))
+        if b.get("kiraan"):                            # nombor pertama dalam TEKS dikira naik
+            num = int(re.match(r"\d+", b["teks"])[0])
+            at = t + lead + words[0][0]
+            count = (len(titles) - 1, at, 0.9, [title(re.sub(r"^\d+", str(x), b["teks"])) for x in range(1, num + 1)])
+            sfx += [("click-soft", at + 0.9 * x / num, 0.35) for x in range(num)] + [("sparkle", at + 0.9, 0.3)]
+        if b.get("butang"):
+            at = t + lead + next(w[0] for w in words if w[2].lower().startswith(b["butang"]["pada"].lower()))
+            cta = (at, pill(b["butang"]["teks"], 1190))
+            sfx += [("pop", at, 0.5), ("sparkle", at + 0.1, 0.25)]
         subs += subtitles(words, t + lead, t + dur)
         t += dur
     total = t
@@ -285,33 +422,64 @@ def main():
                 f"aresample=48000,aformat=channel_layouts=mono,afade=t=in:d=0.02,afade=t=out:st={length - 0.05:.3f}:d=0.05,"
                 f"adelay={round(at * 1000)}:all=1[a{i}];")
     flt += "".join(f"[a{i}]" for i in range(len(clips)))
-    flt += f"amix={len(clips)}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo,apad[a]"
+    flt += f"amix={len(clips)}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{total:.3f}"
+    k = len(clips) + 1
+    if spec.get("muzik"):                              # muzik perlahan, turun lagi apabila ada suara
+        import muzik
+        muzik.make(CACHE / "muzik.wav", total)
+        cmd += ["-i", str(CACHE / "muzik.wav")]
+        flt += (f",asplit[v][key];[{k}:a]loudnorm=I={spec['muzik']}:TP=-6,aresample=48000[m0];"
+                "[m0][key]sidechaincompress=threshold=0.03:ratio=3:attack=60:release=500[m]")
+        k += 1
+    else:
+        flt += "[v]"
+    mix = "[v]" + ("[m]" if spec.get("muzik") else "")
+    if spec.get("sfx"):
+        for i, (name, at, vol) in enumerate(sfx):
+            on, cut = ONSET.get(name, 0), max(0, ONSET.get(name, 0) - at)
+            cmd += ["-i", str(SFX / f"{name}.mp3")]
+            flt += (f";[{k + i}:a]atrim=start={cut:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
+                    f"volume={vol * spec['sfx']:.3f},adelay={round(max(0, at - on) * 1000)}:all=1[x{i}]")
+            mix += f"[x{i}]"
+    flt += f";{mix}amix={mix.count('[')}:normalize=0,alimiter=limit=0.84:level=0,aresample=48000[a]"
     cmd += ["-filter_complex", flt, "-map", "0:v", "-map", "[a]", "-t", f"{total:.3f}",
             "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709",
             "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "fast", "-crf", "20",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    ease = lambda x: x * x * (3 - 2 * x)
+    dust = Dust()
 
     def render(i):
         now, frame = i / FPS, None
-        for j, (a, z, ph) in enumerate(shots):          # setiap gambar masuk secara cross-fade
-            if a <= now < z + FADE:
-                img = ph.frame((now - a) / (z + FADE - a))
-                if frame is None:
-                    frame = img
-                else:
-                    v = ease(min(1, (now - a) / FADE))
-                    frame = cv2.addWeighted(img, v, frame, 1 - v, 0)
+        for j, (a, z, ph) in enumerate(shots):
+            quick = z - a < 0.5
+            if a <= now < z + (0 if quick else FADE):
+                img = ph.frame((now - a) / (z + FADE - a), 9 if quick else now - a, 1 if j % 2 else -1)
+                v = 1 if quick or frame is None else ease((now - a) / 0.35)
+                frame = img if v >= 1 else cv2.addWeighted(img, v, frame, 1 - v, 0)
         frame = frame.copy()
-        for j, (a, z, lay) in enumerate(titles):
-            fade_out = 1 if j == len(titles) - 1 else (z - now) / 0.25
-            fade_in = 1 if j == 0 else (now - a - 0.1) / 0.35   # tajuk pertama terus nampak (muka depan)
+        for f in flash:                                # kilat putih kecil pada pertukaran babak
+            if 0 <= now - f < 0.25:
+                frame = cv2.addWeighted(frame, 1, np.full_like(frame, 255), 0.28 * (1 - (now - f) / 0.25), 0)
+        if not hook or now >= shots[1][0]:
+            dust.draw(frame, now)
+        for j, (a, z, item) in enumerate(titles):
+            if not a <= now < z:
+                continue
+            if count and count[0] == j and now < count[1] + count[2]:
+                item = count[3][max(0, min(len(count[3]) - 1, int((now - count[1]) / count[2] * len(count[3]))))]
+            lay, by, bw = item
+            e = now - a - 0.1
+            paste(frame, lay, min(e / 0.15, 1 if j == len(titles) - 1 else (z - now) / 0.2), 0.6 + 0.4 * back(e / 0.4))
+            half = round(bw / 2 * ease((e - 0.25) / 0.5) * (1 if j == len(titles) - 1 else clamp((z - now) / 0.2)))
+            if half > 4:
+                cv2.rectangle(frame, (W // 2 - half, by), (W // 2 + half, by + 9), RED, -1)
+        for a, z, lay, g in subs:
             if a <= now < z:
-                paste(frame, lay, min(fade_in, fade_out))
-        for a, z, lay in subs:
-            if a <= now < z:
-                paste(frame, lay, 1)
+                paste(frame, lay, 1, 0.82 + 0.18 * back((now - g) / 0.18))
+        if cta and now >= cta[0]:
+            e = now - cta[0]
+            paste(frame, cta[1], e / 0.1, 0.5 + 0.5 * back(e / 0.35) + (0.035 * np.sin((e - 0.4) * 6) if e > 0.4 else 0))
         return frame.tobytes()
 
     n, step = round(total * FPS), 32

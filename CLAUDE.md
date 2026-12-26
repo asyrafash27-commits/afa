@@ -49,3 +49,12 @@ Hanya bersihkan bunyi bising; jangan ubah kelajuan atau tiru suara.
    (`pip install torch torchaudio clearvoice faster-whisper`; guna venv berasingan)
 3. Dalam JSON: `"rakaman": "suaraNN.wav"` dan `"jeda": {"ayat", "babak", "akhir"}` dalam saat untuk cukup 45 saat
 4. `suara` dalam JSON mesti sama dengan apa yang disebut; semak baris "SEMAK" yang dicetak
+
+## Hook, muzik dan kesan (diminta pengguna untuk video01)
+
+- Pengguna meminta muzik latar, sound effect dan hook yang lebih menarik. Muzik dijana oleh `scripts/muzik.py`
+  (tiada hak cipta pihak lain); jika ada fail muzik dalam folder Drive, tanya sama ada mahu guna yang itu.
+- JSON: `muzik` (LUFS, cth. -27), `sfx` (kekuatan 0-1), `hook` (tulisan gergasi di belakang kepala, kemudian `imbasan` gambar),
+  `kiraan` (nombor dalam TEKS dikira naik), `butang` (butang ajakan pada sebutan sesuatu perkataan)
+- Teks hook dan butang mesti datang daripada tajuk atau skrip
+- Perlu juga `pip install onnxruntime` untuk hook
