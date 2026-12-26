@@ -519,11 +519,11 @@ def s6b(t):
 def s7(t):
     show('watak', 'bilik', 'meja', 'menara', 'bintang'); day(); u = t-38
     pl = sm(.5, 1.5, u); dn = u > 1.6; ch = sm(1.8, 2.2, u); j = abs(sin((u-1.8)*6))*ch
-    for i, b in enumerate(TW[:3]): b.location = (.38+.008*(i % 2), .06, .53+.16*i); b.rotation_euler = (0, 0, .08*(i-1)); b.scale = (1,)*3
-    q = V((mix(-.10, .38, sm(.7, 1.4, u)), mix(.14, .06, pl), kf(u, (0, .62), (.8, 1.14), (1.2, 1.16), (1.6, 1.01))))
+    for i, b in enumerate(TW[:3]): b.location = (.37+.008*(i % 2), .36, .53+.16*i); b.rotation_euler = (0, 0, .08*(i-1)); b.scale = (1,)*3
+    q = V((mix(.04, .37, sm(.05, .7, u)), mix(.17, .36, sm(1.05, 1.4, u)), kf(u, (.3, .62), (1.05, 1.13), (1.2, 1.13), (1.6, 1.01))))
     TW[3].location = q; TW[3].rotation_euler = (0, 0, mix(-.4, 0, pl)); TW[3].scale = (1,)*3
-    up = V((.30, .52, 1.20+.05*j)); hd = q+V((.10, .06, .08)); hl = q+V((-.11, .06, .08))
-    adam.pose(0, .62, .10+.05*j, hp=mix(.12, -.05, ch), gz=-.3*(1-ch), gx=.35*(1-ch), hy=.3*(1-ch), lean=.1*(1-ch), lhw=hl.lerp(V((-.30, .52, 1.20+.05*j)), ch), rhw=hd.lerp(up, ch), smile=mix(.1, 1, ch), op=.9*ch, brow=mix(.1, .9, ch), ang=.3*(1-ch), t=t)
+    up = V((.30, .52, 1.20+.05*j)); hd = q+V((-.01, .10, .03)); hl = V((-.20, .26, .62))
+    adam.pose(0, .62, .15+.05*j, hp=mix(.12, -.05, ch), gz=-.3*(1-ch), gx=.35*(1-ch), hy=.3*(1-ch), lean=.1*(1-ch), lhw=hl.lerp(V((-.30, .52, 1.20+.05*j)), ch), rhw=hd.lerp(up, ch), smile=mix(.1, 1, ch), op=.9*ch, brow=mix(.1, .9, ch), ang=.3*(1-ch), t=t)
     cl = mix(.14, .06+.09*abs(sin(u*11)), ch)
     ayah.pose(-1.0, .72, yaw=.5, hy=.25, hp=.2, lh=(-cl, -.34, 1.12), rh=(cl, -.34, 1.12), smile=mix(.4, 1, ch), op=.6*ch, brow=.6, t=t)
     ibu.pose(1.0, .72, yaw=-.5, hy=-.25, hp=.2, lh=(-cl, -.33, 1.06), rh=(cl, -.33, 1.06), smile=mix(.5, 1, ch), op=.6*ch, brow=.7, t=t)
