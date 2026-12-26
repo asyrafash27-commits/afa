@@ -1,12 +1,9 @@
 """Sari kata + tajuk + video + bunyi. python gabung.py DIR_BINGKAI AUDIO OUT.mp4 [DIR_VO]"""
 import sys, subprocess, os
+from sarikata import SK
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 fr, au, out = sys.argv[1:4]; W, H = 1920, 1080; F = 24
 D = os.path.dirname(os.path.abspath(__file__)); fon = lambda s: ImageFont.truetype(D+'/fon.ttf', s)
-SK = [(1.1, 3.2, 'Ini Adam. Umurnya tujuh tahun.'), (3.75, 6.1, 'Dunianya sentiasa bergerak laju.'), (6.95, 10.3, 'Buku ini belum habis, mainan itu sudah memanggil.'),
- (12.4, 13.9, 'Ibu dan ayah keliru.'), (14, 15.9, 'Kenapa Adam tidak mahu dengar?'), (18.2, 19.6, 'Lalu mereka belajar.'), (19.65, 22.2, 'Adam bukan nakal, dan bukan malas.'),
- (24.4, 26.8, 'Otaknya bekerja dengan cara yang berbeza.'), (26.85, 28.8, 'Itulah ADHD.'), (30.2, 31.6, 'Mereka mula mencuba.'), (31.65, 33.5, 'Satu arahan pada satu masa.'), (33.6, 34.95, 'Jadual bergambar.'), (35.4, 37.8, 'Dan masa rehat untuk bergerak.'),
- (38.6, 41.6, 'Sedikit demi sedikit, Adam berjaya.'), (41.7, 43.7, 'Dan setiap usahanya dipuji.'), (44.8, 46.55, 'Adam tidak perlu diubah.'), (46.6, 48.2, 'Adam perlu difahami.')]
 def tulis(s, size, y, fill, stroke, sw):
     im = Image.new('RGBA', (W, H)); f = fon(size); sh = Image.new('RGBA', (W, H))
     ImageDraw.Draw(sh).text((W/2, y+5), s, font=f, anchor='mm', fill=(0, 0, 0, 150), stroke_width=sw, stroke_fill=(0, 0, 0, 150))

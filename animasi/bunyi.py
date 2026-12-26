@@ -34,8 +34,14 @@ bahagian(11.1, 17, [A, F, D, E], .492, .12, [0, None, 1, 2, None, 1, None, 2])
 bahagian(17, 23.5, [A, F, C, G], .8125, .11, [0, None, 1, None, 2, None, 1, None])
 bahagian(23.5, 29.7, [F, G, A, C], .3875, .11, [0, 1, 2, 3, 4, 3, 2, 1], .08)
 bahagian(29.7, 43.8, [C, G, A, F], .441, .15, [0, 2, 1, 2, 3, 2, 4, 2])
-bahagian(43.8, 48.2, [F, G], .55, .13, [0, 1, 2, 3, 4, 3, 2, 1], .08); put(48.2, pad(C, 1.8), 0, .1)
-for j, n in enumerate((60, 67, 72, 76, 79)): put(48.2+j*.09, pluck(n, 1.7), 0, .14)
+def piano(n, d=3.2):
+    t = np.arange(int(d*SR))/SR; w = f(n)
+    return sum(np.sin(2*np.pi*w*k*t)*np.exp(-t*(1.1+.7*k))/k**1.8 for k in (1, 2, 3, 4))*np.minimum(1, t/.012)*np.minimum(1, (d-t)/.3)
+# penutup sebak: piano perlahan Am - F - G - C
+for t0, ch, mel in ((43.8, A, (76, 72)), (45.25, F, (69, 72)), (46.7, G, (74, 71)), (48.2, C, (72, 76))):
+    put(t0, pad(ch, 2.0), 0, .06); put(t0, piano(ch[0]-12), -.2, .13)
+    for k, n in enumerate(ch[1:]): put(t0+.18*(k+1), piano(n), .15, .08)
+    for k, n in enumerate(mel): put(t0+.36+.55*k, piano(n), .25, .12)
 def boop(a, b, d=.16):
     t = np.arange(int(d*SR))/SR; return np.sin(2*np.pi*np.cumsum(a+(b-a)*t/d)/SR)*np.sin(np.pi*t/d)
 for t in (6.9, 7.15, 7.4, 7.65, 12.6, 13.1, 20.2): put(t, boop(400, 900), 0, .13)
