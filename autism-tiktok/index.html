@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Tanda Awal Autisme pada Bayi</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Lexend";
+        src: url("assets/fonts/lexend.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      :root {
+        --ink: #17324a;
+        --sun: #ffcb3d;
+        --coral: #ff8f6b;
+        --aqua: #35d6c3;
+        --violet: #b9a2ff;
+        --cream: #fbf4e6;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cream); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Lexend", sans-serif; color: var(--ink); }
+      .full { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #world { z-index: 1; }
+      .copy { z-index: 2; }
+      .grade { z-index: 3; pointer-events: none; }
+      #world svg { display: block; }
+
+      /* kata yang disorot: pen penanda terang di belakang teks */
+      .hl { position: relative; display: inline-block; padding: 0 0.2em; margin-left: -0.2em; white-space: nowrap; }
+      .hl i { position: absolute; inset: 0.1em 0 0.02em; border-radius: 0.24em; background: var(--c, var(--sun)); }
+      .hl b { position: relative; font-weight: 700; }
+
+      .title-a { position: absolute; left: 80px; top: 210px; font-size: 76px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+      .title-b { position: absolute; left: 80px; top: 302px; font-size: 186px; letter-spacing: -0.045em; line-height: 1.16; }
+      .title-c { position: absolute; left: 80px; top: 532px; font-size: 76px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+      .age { position: absolute; left: 80px; top: 664px; width: 800px; font-size: 46px; font-weight: 500; line-height: 1.2; text-align: left; }
+      .age .hl { font-size: 92px; }
+
+      .tag { position: absolute; left: 80px; top: 200px; font-size: 104px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+      .row { position: absolute; left: 80px; }
+      .row span.lead { display: block; font-size: 42px; font-weight: 500; line-height: 1.2; }
+      .row .hl { font-size: 78px; letter-spacing: -0.03em; line-height: 1.25; }
+      .r1 { top: 350px; } .r2 { top: 512px; } .r3 { top: 674px; }
+
+      .mid { position: absolute; left: 0; width: 1080px; text-align: center; }
+      .mid .hl { margin: 0; }
+      .bt { position: absolute; width: 480px; text-align: center; font-size: 64px; letter-spacing: -0.03em; }
+      .bt .hl { margin: 0; }
+      .end { position: absolute; left: 80px; font-size: 128px; letter-spacing: -0.045em; line-height: 1.2; }
+      .step { position: absolute; left: 480px; font-size: 74px; letter-spacing: -0.03em; }
+      .step .hl { margin: 0; }
+      .foot { position: absolute; left: 80px; width: 860px; top: 600px; line-height: 1.5; font-size: 34px; font-weight: 500; color: #17324a; }
+
+      /* gred warna: cahaya hangat, bayang sejuk, vignette lembut, butiran filem */
+      #g-contrast { background: linear-gradient(180deg, #8c8a86, #7c8698); mix-blend-mode: overlay; opacity: 0.4; }
+      #g-warm { background: radial-gradient(ellipse 75% 85% at 20% 5%, rgba(255, 170, 60, 0.46), rgba(255, 170, 60, 0) 72%); mix-blend-mode: soft-light; }
+      #g-cool { background: linear-gradient(180deg, rgba(60, 120, 160, 0) 50%, rgba(50, 100, 160, 0.2) 100%); mix-blend-mode: multiply; }
+      #g-vig { background: radial-gradient(ellipse 80% 85% at 50% 46%, rgba(50, 66, 120, 0) 60%, rgba(50, 66, 120, 0.26) 100%); mix-blend-mode: multiply; }
+      #g-grain { background: url("assets/grain.png"); mix-blend-mode: soft-light; opacity: 0.22; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40" data-width="1080" data-height="1920">
+
+      <!-- DUNIA: satu ilustrasi berterusan, watak yang sama dari mula hingga akhir -->
+      <div id="world" class="clip full" data-start="0" data-duration="40" data-track-index="0" data-layout-allow-overflow>
+        <svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sky0" offset="0" stop-color="#cfe6ea" /><stop id="sky1" offset="1" stop-color="#fdf3e1" /></linearGradient>
+            <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c5dfcd" /><stop offset="1" stop-color="#a3ccb8" /></linearGradient>
+            <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d3b4" /><stop offset="1" stop-color="#7fb59b" /></linearGradient>
+            <radialGradient id="skin" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#f6cda8" /><stop offset="1" stop-color="#e5ab80" /></radialGradient>
+            <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe39a" /><stop offset="1" stop-color="#f5bf55" /></linearGradient>
+            <linearGradient id="scarf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb7d6" /><stop offset="1" stop-color="#4f8db8" /></linearGradient>
+            <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3a995" /><stop offset="1" stop-color="#db7f74" /></linearGradient>
+            <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95" /><stop offset="1" stop-color="#fff3c4" stop-opacity="0" /></radialGradient>
+            <radialGradient id="shadow"><stop offset="0" stop-color="#2f5a56" stop-opacity=".38" /><stop offset="1" stop-color="#2f5a56" stop-opacity="0" /></radialGradient>
+          </defs>
+          <rect width="1080" height="1920" fill="url(#sky)" />
+          <circle cx="240" cy="180" r="480" fill="url(#glow)" />
+          <g transform="translate(-460 90)"><g id="clouds" fill="#ffffff" opacity=".62">
+            <path d="M1180 210a52 52 0 0 1 98-22 66 66 0 0 1 122 14 44 44 0 0 1 12 86h-222a40 40 0 0 1-10-78z" />
+            <path d="M610 130a36 36 0 0 1 68-15 46 46 0 0 1 84 10 30 30 0 0 1 8 59H616a28 28 0 0 1-6-54z" />
+            <path d="M1720 400a36 36 0 0 1 68-15 46 46 0 0 1 84 10 30 30 0 0 1 8 59h-154a28 28 0 0 1-6-54z" />
+          </g></g>
+          <g transform="translate(0 540)">
+          <path id="hill-back" d="M-80 850C240 700 560 760 860 810S1500 700 2000 800V1500H-80Z" fill="url(#hillA)" />
+          <path id="hill-front" d="M-80 940C320 850 700 900 1060 890S1700 850 2000 900V1500H-80Z" fill="url(#hillB)" />
+
+          <!-- bunga: setiap satu berbeza -->
+          <g id="flowers"></g>
+
+          <!-- umur 0-12 bulan -->
+          <g id="age"></g>
+
+          <!-- belon tiga petunjuk -->
+          <g id="balloons">
+            <g class="bl" id="bl1"><path d="M0 118q-14 60 6 130" fill="none" stroke="#17324a" stroke-width="3" opacity=".5" /><path d="M-9 122 0 108l9 14z" fill="#ff8f6b" /><ellipse rx="94" ry="112" fill="#ff8f6b" /><ellipse cx="-34" cy="-46" rx="17" ry="30" fill="#fff" opacity=".45" transform="rotate(28 -34 -46)" /></g>
+            <g class="bl" id="bl2"><path d="M0 118q14 60-6 130" fill="none" stroke="#17324a" stroke-width="3" opacity=".5" /><path d="M-9 122 0 108l9 14z" fill="#35d6c3" /><ellipse rx="94" ry="112" fill="#35d6c3" /><ellipse cx="-34" cy="-46" rx="17" ry="30" fill="#fff" opacity=".45" transform="rotate(28 -34 -46)" /></g>
+            <g class="bl" id="bl3"><path d="M0 118q-14 60 6 130" fill="none" stroke="#17324a" stroke-width="3" opacity=".5" /><path d="M-9 122 0 108l9 14z" fill="#b9a2ff" /><ellipse rx="94" ry="112" fill="#b9a2ff" /><ellipse cx="-34" cy="-46" rx="17" ry="30" fill="#fff" opacity=".45" transform="rotate(28 -34 -46)" /></g>
+          </g>
+
+          <!-- ibu -->
+          <g id="mum">
+            <ellipse cx="0" cy="2" rx="210" ry="34" fill="url(#shadow)" />
+            <path d="M-165 0C-190-190-130-330 0-340S190-190 165 0Q0 26-165 0Z" fill="url(#dress)" />
+            <g id="mum-head">
+              <path d="M0-612c-108 0-150 84-146 168 4 84-30 118-34 170 66 46 294 46 360 0-4-52-38-86-34-170 4-84-38-168-146-168z" fill="url(#scarf)" />
+              <ellipse cx="-10" cy="-446" rx="88" ry="100" fill="#f4c8a3" />
+              <path d="M-98-462c8-66 50-88 90-88s80 26 86 84c-52-34-124-34-176 4z" fill="#3f79a3" />
+              <g fill="#17324a"><ellipse cx="-50" cy="-452" rx="8" ry="11" /><ellipse cx="18" cy="-452" rx="8" ry="11" /></g>
+              <path d="M-66-478q14-10 30-2M4-480q16-8 30 2" fill="none" stroke="#7b4f3a" stroke-width="5" stroke-linecap="round" />
+              <circle cx="-68" cy="-416" r="15" fill="#f39a84" opacity=".5" /><circle cx="42" cy="-416" r="15" fill="#f39a84" opacity=".5" />
+              <path id="mum-soft" d="M-40-402q24 14 48 0" fill="none" stroke="#a2493f" stroke-width="6" stroke-linecap="round" />
+              <path id="mum-smile" d="M-50-408q34 46 68 0z" fill="#fff" stroke="#a2493f" stroke-width="6" stroke-linejoin="round" />
+            </g>
+            <g id="mum-arm"><path d="M-92-240C-150-220-190-170-205-120" fill="none" stroke="#e99886" stroke-width="54" stroke-linecap="round" /><circle cx="-208" cy="-108" r="29" fill="#eebb92" /></g>
+          </g>
+
+          <!-- bayi -->
+          <g id="baby">
+            <ellipse cx="0" cy="6" rx="180" ry="30" fill="url(#shadow)" />
+            <g id="baby-rock">
+              <path d="M-96-34C-108-160-70-206 0-206S108-160 96-34Q0 4-96-34Z" fill="url(#suit)" />
+              <path d="M0-196v150" stroke="#e0a63c" stroke-width="4" opacity=".6" /><g fill="#fff"><circle cx="0" cy="-150" r="7" /><circle cx="0" cy="-112" r="7" /><circle cx="0" cy="-74" r="7" /></g>
+              <path d="M-52-40C-100-60-140-44-146-20M52-40C100-60 140-44 146-20" fill="none" stroke="#f2bb50" stroke-width="54" stroke-linecap="round" />
+              <ellipse cx="-154" cy="-22" rx="27" ry="33" fill="url(#skin)" /><ellipse cx="154" cy="-22" rx="27" ry="33" fill="url(#skin)" />
+              <g id="arm-l"><path d="M-70-160Q-118-136-112-92" fill="none" stroke="#f7cb68" stroke-width="42" stroke-linecap="round" /><circle cx="-110" cy="-80" r="23" fill="url(#skin)" /></g>
+              <g id="arm-r"><path d="M70-160Q118-136 112-92" fill="none" stroke="#f7cb68" stroke-width="42" stroke-linecap="round" /><circle cx="110" cy="-80" r="23" fill="url(#skin)" /></g>
+              <g id="baby-head">
+                <circle cx="-126" cy="-300" r="26" fill="#e9b288" /><circle cx="126" cy="-300" r="26" fill="#e9b288" />
+                <ellipse cx="0" cy="-306" rx="130" ry="122" fill="url(#skin)" />
+                <path d="M-70-408C-40-446 40-446 70-408 34-394 24-416 4-396-14-416-40-394-70-408Z" fill="#5b3d31" /><path d="M2-424q-10-34 18-38 20 0 14 18" fill="none" stroke="#5b3d31" stroke-width="8" stroke-linecap="round" />
+                <g id="eyes"><ellipse cx="-46" cy="-300" rx="22" ry="25" fill="#fff" /><ellipse cx="46" cy="-300" rx="22" ry="25" fill="#fff" />
+                  <g id="pupils"><circle cx="-46" cy="-300" r="14" fill="#2b2a3a" /><circle cx="46" cy="-300" r="14" fill="#2b2a3a" /><circle cx="-41" cy="-306" r="5" fill="#fff" /><circle cx="51" cy="-306" r="5" fill="#fff" /></g></g>
+                <circle cx="-84" cy="-258" r="20" fill="#f58f7c" opacity=".45" /><circle cx="84" cy="-258" r="20" fill="#f58f7c" opacity=".45" />
+                <path id="m-flat" d="M-17-240q17 5 34 0" fill="none" stroke="#a2493f" stroke-width="7" stroke-linecap="round" />
+                <path id="m-smile" d="M-28-248q28 34 56 0" fill="none" stroke="#a2493f" stroke-width="7" stroke-linecap="round" />
+                <path id="m-upset" d="M-20-234q20-16 40 0" fill="none" stroke="#a2493f" stroke-width="7" stroke-linecap="round" />
+              </g>
+            </g>
+          </g>
+
+          <!-- SOSIAL -->
+          <path id="gaze" d="M590 480Q480 440 390 566" fill="none" stroke="#ff8f6b" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 22" />
+          <g id="heart"><path d="M0 34C-60-8-44-50-14-46-4-45 0-36 0-32 0-36 4-45 14-46 44-50 60-8 0 34Z" fill="#ff8f6b" /></g>
+          <g id="ball"><g id="ball-spin"><circle r="46" fill="#fff6e2" /><path d="M-46 0A46 46 0 0 1 0-46L0 0Z" fill="#ff8f6b" /><path d="M46 0A46 46 0 0 1 0 46L0 0Z" fill="#35d6c3" /></g></g>
+
+          <!-- KOMUNIKASI -->
+          <g transform="translate(722 205)"><g id="call"><path d="M-128-62h256a34 34 0 0 1 34 34v56a34 34 0 0 1-34 34H92l34 42-86-42h-168a34 34 0 0 1-34-34v-56a34 34 0 0 1 34-34z" fill="#fff" /><text x="0" y="21" text-anchor="middle" font-size="62" font-weight="800" fill="#17324a" font-family="Lexend">“Adik!”</text></g></g>
+          <g id="waves" fill="none" stroke="#35d6c3" stroke-width="10" stroke-linecap="round"><path class="wv" d="M460 420q-26 40 0 80" /><path class="wv" d="M426 400q-40 60 0 120" /><path class="wv" d="M392 380q-54 80 0 160" /></g>
+          <g transform="translate(165 400)"><g id="babble"><circle cx="78" cy="78" r="10" fill="#fff" /><circle cx="56" cy="56" r="16" fill="#fff" /><rect x="-120" y="-58" width="200" height="100" rx="50" fill="#fff" /><g fill="#35d6c3"><circle class="bd" cx="-64" cy="-8" r="13" /><circle class="bd" cx="-20" cy="-8" r="13" /><circle class="bd" cx="24" cy="-8" r="13" /></g></g></g>
+
+          <!-- DERIA -->
+          <g transform="translate(790 430)"><g id="sound"><g fill="none" stroke="#b9a2ff" stroke-width="10" stroke-linecap="round"><path class="sw" d="M-86-46q-34 46 0 92" /><path class="sw" d="M-120-74q-54 74 0 148" /><path class="sw" d="M-154-102q-74 102 0 204" /></g><path d="M-44-34H-4L52-78V78L-4 34h-40a12 12 0 0 1-12-12v-44a12 12 0 0 1 12-12z" fill="#7f69c9" /></g></g>
+          <g transform="translate(150 330)"><g id="lamp"><circle id="lamp-glow" r="150" fill="url(#glow)" /><g stroke="#ffcb3d" stroke-width="10" stroke-linecap="round"><path d="M0 76v26M-54 54l-18 18M54 54l18 18M-76 0h-26M76 0h26" /></g><path d="M-26-46h52v-24h-52z" fill="#7f69c9" /><circle r="50" fill="#ffe08a" /></g></g>
+          <g transform="translate(440 900) scale(1.12)"><g id="arcs" fill="none" stroke="#8f78e0" stroke-width="10" stroke-linecap="round"><path d="M-190-330q-34 70-16 150M-226-206l20 28 24-24" /><path d="M190-330q34 70 16 150M226-206l-20 28-24-24" /></g></g>
+          <g transform="translate(770 945)"><g id="blocks"><g class="bk"><rect x="-58" y="-116" width="116" height="116" rx="20" fill="#ff8f6b" /><text x="0" y="-34" text-anchor="middle" font-size="66" font-weight="800" fill="#17324a" font-family="Lexend">A</text></g><g class="bk"><rect x="-58" y="-236" width="116" height="116" rx="20" fill="#35d6c3" /><text x="0" y="-154" text-anchor="middle" font-size="66" font-weight="800" fill="#17324a" font-family="Lexend">B</text></g><g class="bk"><rect x="-58" y="-356" width="116" height="116" rx="20" fill="#b9a2ff" /><text x="0" y="-274" text-anchor="middle" font-size="66" font-weight="800" fill="#17324a" font-family="Lexend">C</text></g></g></g>
+
+          <!-- TINDAKAN -->
+          <path id="route" d="M0 0" fill="none" stroke="#17324a" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 24" />
+          <g transform="translate(270 25) scale(0.86)"><g id="note"><rect x="-120" y="-155" width="240" height="310" rx="24" fill="#fff" /><path d="M-120-131a24 24 0 0 1 24-24h192a24 24 0 0 1 24 24v31h-240z" fill="#ff8f6b" /><g fill="none" stroke="#9db4c4" stroke-width="12" stroke-linecap="round"><path class="ln" d="M-78-46H78" /><path class="ln" d="M-78 8H78" /><path class="ln" d="M-78 62H34" /></g><g id="pen"><path d="M0 0 14-34 92-112 116-88 38-10Z" fill="#ffcb3d" /><path d="M0 0 14-34 38-10Z" fill="#17324a" /></g></g></g>
+          <g transform="translate(270 345) scale(0.86)"><g id="phone"><rect x="-96" y="-170" width="192" height="340" rx="34" fill="#17324a" /><rect x="-80" y="-152" width="160" height="304" rx="22" fill="#d8efec" /><path d="M-80 70Q0 30 80 70V130a22 22 0 0 1-22 22H-58a22 22 0 0 1-22-22z" fill="#8fc3a5" /><circle cy="0" r="46" fill="url(#skin)" /><path d="M-24-40q24-22 48 0-24 8-48 0z" fill="#5b3d31" /><circle cx="-16" cy="-2" r="5" fill="#2b2a3a" /><circle cx="16" cy="-2" r="5" fill="#2b2a3a" /><path d="M-11 16q11 11 22 0" fill="none" stroke="#a2493f" stroke-width="4" stroke-linecap="round" /><path d="M-38 88q0-40 38-40t38 40z" fill="#f5bf55" /><circle id="rec" cx="50" cy="-122" r="12" fill="#ff6f52" /></g></g>
+          <g transform="translate(270 665) scale(0.86)"><g id="doc"><path d="M-150 160C-150 40-90-4 0-4S150 40 150 160Z" fill="#fff" /><path d="M-34 0 0 54 34 0Z" fill="#7fb7d6" /><circle cy="-76" r="76" fill="#eebb92" /><path d="M-78-76c-6-70 30-98 78-98s84 28 78 98c-14-34-28-50-52-54-34 10-78 8-104 54z" fill="#3d2f33" /><circle cx="-26" cy="-68" r="7" fill="#17324a" /><circle cx="26" cy="-68" r="7" fill="#17324a" /><path d="M-22-38q22 22 44 0" fill="none" stroke="#a2493f" stroke-width="6" stroke-linecap="round" /><path d="M-52 8c-8 60 14 82 42 82s50-22 42-84" fill="none" stroke="#35a99c" stroke-width="9" stroke-linecap="round" /><path d="M-10 90v26" stroke="#35a99c" stroke-width="9" /><circle cx="-10" cy="126" r="14" fill="#35a99c" /></g></g>
+          <g transform="translate(420 390)"><g id="heart2"><path d="M0 34C-60-8-44-50-14-46-4-45 0-36 0-32 0-36 4-45 14-46 44-50 60-8 0 34Z" fill="#ff8f6b" /></g></g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- TEKS -->
+      <div id="c-intro" class="clip full copy" data-start="0.00" data-duration="5.49" data-track-index="3" data-layout-allow-overlap><div class="in full"><div class="title-a">Tanda awal</div><div class="title-b"><span class="hl" style="--c: var(--sun)"><i></i><b>autisme</b></span></div><div class="title-c">pada bayi</div><div class="age">Paling jelas pada usia<br /><span class="hl" style="--c: var(--aqua)"><i></i><b>6–12 bulan</b></span></div></div></div>
+      <div id="c-belon" class="clip full copy" data-start="5.49" data-duration="2.31" data-track-index="1" data-layout-allow-overlap><div class="in full"><div class="bt" id="bt1" style="left:-40px;top:350px"><span class="hl" style="--c: var(--coral)"><i></i><b>Sosial</b></span></div><div class="bt" id="bt2" style="left:300px;top:250px"><span class="hl" style="--c: var(--aqua)"><i></i><b>Komunikasi</b></span></div><div class="bt" id="bt3" style="left:640px;top:350px"><span class="hl" style="--c: var(--violet)"><i></i><b>Deria</b></span></div></div></div>
+      <div id="c-sosial" class="clip full copy" data-start="7.40" data-duration="7.04" data-track-index="3" data-layout-allow-overlap><div class="in full"><div class="tag"><span class="hl" style="--c: var(--coral)"><i></i><b>Sosial</b></span></div><div class="row r1"><span class="lead">Kurang</span><span class="hl" style="--c: var(--sun)"><i></i><b>bertentang mata</b></span></div><div class="row r2"><span class="lead">Jarang</span><span class="hl" style="--c: var(--sun)"><i></i><b>membalas senyuman</b></span></div><div class="row r3"><span class="lead">Kurang berminat</span><span class="hl" style="--c: var(--sun)"><i></i><b>bermain bersama</b></span></div></div></div>
+      <div id="c-kom" class="clip full copy" data-start="14.04" data-duration="6.78" data-track-index="1" data-layout-allow-overlap><div class="in full"><div class="tag"><span class="hl" style="--c: var(--aqua)"><i></i><b>Komunikasi</b></span></div><div class="row r1"><span class="lead">Tidak menoleh bila</span><span class="hl" style="--c: var(--sun)"><i></i><b>namanya dipanggil</b></span></div><div class="row r2"><span class="lead">Lambat</span><span class="hl" style="--c: var(--sun)"><i></i><b>berceloteh</b></span></div><div class="row r3"><span class="lead">Jarang</span><span class="hl" style="--c: var(--sun)"><i></i><b>menunjuk &amp; melambai</b></span></div></div></div>
+      <div id="c-deria" class="clip full copy" data-start="20.42" data-duration="6.98" data-track-index="3" data-layout-allow-overlap><div class="in full"><div class="tag"><span class="hl" style="--c: var(--violet)"><i></i><b>Deria &amp; gerak</b></span></div><div class="row r1"><span class="lead">Terganggu dengan</span><span class="hl" style="--c: var(--sun)"><i></i><b>bunyi &amp; cahaya</b></span></div><div class="row r2"><span class="lead">Pergerakan</span><span class="hl" style="--c: var(--sun)"><i></i><b>berulang</b></span></div><div class="row r3"><span class="lead">Hilang</span><span class="hl" style="--c: var(--sun)"><i></i><b>kemahiran sedia ada</b></span></div></div></div>
+      <div id="c-ingat" class="clip full copy" data-start="27.00" data-duration="3.88" data-track-index="1" data-layout-allow-overlap><div class="in full"><div class="mid m0" style="top:230px;font-size:68px;font-weight:500">Tetapi ingat!</div><div class="mid m1" style="top:320px;font-size:124px;letter-spacing:-.045em;line-height:1.2"><span class="hl" style="--c: var(--sun)"><i></i><b>1 tanda sahaja</b></span></div><div class="mid m2" style="top:500px;font-size:84px;line-height:1.18;font-weight:600;letter-spacing:-.03em">tidak mengesahkan<br />autisme</div></div></div>
+      <div id="c-aksi" class="clip full copy" data-start="30.48" data-duration="5.82" data-track-index="3" data-layout-allow-overlap><div class="in full"><div class="mid m0" style="top:220px;font-size:112px;letter-spacing:-.045em;line-height:1.2"><span class="hl" style="--c: var(--coral)"><i></i><b>Jangan tunggu!</b></span></div><div class="step p1" style="top:518px"><span class="hl" style="--c: var(--sun)"><i></i><b>Catat</b></span></div><div class="step p2" style="top:838px"><span class="hl" style="--c: var(--sun)"><i></i><b>Rakam</b></span></div><div class="step p3" style="top:1158px"><span class="hl" style="--c: var(--sun)"><i></i><b>Jumpa doktor</b></span></div></div></div>
+      <div id="c-akhir" class="clip full copy" data-start="35.85" data-duration="4.15" data-track-index="1" data-layout-allow-overlap><div class="in full"><div class="end m1" style="top:220px"><span class="hl" style="--c: var(--sun)"><i></i><b>Kesan awal,</b></span></div><div class="end m2" style="top:396px"><span class="hl" style="--c: var(--aqua)"><i></i><b>sokong awal!</b></span></div><div class="foot">Maklumat umum, bukan diagnosis.<br />Rujukan: CDC, Autism Speaks.</div></div></div>
+
+      <!-- GRED WARNA -->
+      <div id="g-contrast" class="clip full grade" data-start="0" data-duration="40" data-track-index="4" data-layout-allow-overlap></div>
+      <div id="g-warm" class="clip full grade" data-start="0" data-duration="40" data-track-index="5" data-layout-allow-overlap></div>
+      <div id="g-cool" class="clip full grade" data-start="0" data-duration="40" data-track-index="6" data-layout-allow-overlap></div>
+      <div id="g-vig" class="clip full grade" data-start="0" data-duration="40" data-track-index="7" data-layout-allow-overlap></div>
+      <div id="g-grain" class="clip full grade" data-start="0" data-duration="40" data-track-index="8" data-layout-allow-overlap></div>
+
+      <!-- AUDIO -->
+      <audio id="vo" src="assets/audio/narration.wav" data-start="0" data-duration="40" data-track-index="10" data-volume="1"></audio>
+      <audio id="bgm" src="assets/audio/bgm.mp3" data-start="0" data-duration="40" data-track-index="11" data-volume="0.2" data-fade-in="0.6" data-fade-out="1.6"></audio>
+      <audio id="sfx01-sparkle" src="assets/sfx/sparkle.mp3" data-start="2.05" data-duration="1.80" data-track-index="12" data-volume="0.16"></audio>
+      <audio id="sfx02-ping" src="assets/sfx/ping.mp3" data-start="3.21" data-duration="1.32" data-track-index="13" data-volume="0.2"></audio>
+      <audio id="sfx03-pop" src="assets/sfx/pop.mp3" data-start="6.13" data-duration="0.72" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="sfx04-pop" src="assets/sfx/pop.mp3" data-start="6.35" data-duration="0.72" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="sfx05-pop" src="assets/sfx/pop.mp3" data-start="6.57" data-duration="0.72" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="sfx06-whoosh-short" src="assets/sfx/whoosh-short.mp3" data-start="7.36" data-duration="0.57" data-track-index="12" data-volume="0.26"></audio>
+      <audio id="sfx07-click-soft" src="assets/sfx/click-soft.mp3" data-start="9.93" data-duration="0.36" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="sfx08-pop" src="assets/sfx/pop.mp3" data-start="11.14" data-duration="0.72" data-track-index="12" data-volume="0.26"></audio>
+      <audio id="sfx09-click-soft" src="assets/sfx/click-soft.mp3" data-start="13.11" data-duration="0.36" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="sfx10-whoosh" src="assets/sfx/whoosh.mp3" data-start="14.00" data-duration="0.57" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="sfx11-click-soft" src="assets/sfx/click-soft.mp3" data-start="16.85" data-duration="0.36" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="sfx12-pop" src="assets/sfx/pop.mp3" data-start="18.08" data-duration="0.72" data-track-index="12" data-volume="0.26"></audio>
+      <audio id="sfx13-click-soft" src="assets/sfx/click-soft.mp3" data-start="19.21" data-duration="0.36" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="sfx14-whoosh-short" src="assets/sfx/whoosh-short.mp3" data-start="20.38" data-duration="0.57" data-track-index="12" data-volume="0.26"></audio>
+      <audio id="sfx15-pop" src="assets/sfx/pop.mp3" data-start="23.36" data-duration="0.72" data-track-index="12" data-volume="0.26"></audio>
+      <audio id="sfx16-click-soft" src="assets/sfx/click-soft.mp3" data-start="24.89" data-duration="0.36" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="sfx17-whoosh" src="assets/sfx/whoosh.mp3" data-start="26.96" data-duration="0.57" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="sfx18-chime" src="assets/sfx/chime.mp3" data-start="27.84" data-duration="2.54" data-track-index="12" data-volume="0.2"></audio>
+      <audio id="sfx19-whoosh-short" src="assets/sfx/whoosh-short.mp3" data-start="30.44" data-duration="0.57" data-track-index="12" data-volume="0.26"></audio>
+      <audio id="sfx20-pop" src="assets/sfx/pop.mp3" data-start="32.34" data-duration="0.72" data-track-index="12" data-volume="0.26"></audio>
+      <audio id="sfx21-pop" src="assets/sfx/pop.mp3" data-start="33.38" data-duration="0.72" data-track-index="12" data-volume="0.26"></audio>
+      <audio id="sfx22-pop" src="assets/sfx/pop.mp3" data-start="34.62" data-duration="0.72" data-track-index="12" data-volume="0.26"></audio>
+      <audio id="sfx23-sparkle" src="assets/sfx/sparkle.mp3" data-start="37.95" data-duration="1.80" data-track-index="12" data-volume="0.16"></audio>
+    </div>
+
+    <script>
+      // Masa (saat) setiap kata kunci dalam suara naratif; animasi mendarat pada kata itu.
+      const T = {s3: 7.8, s4: 14.44, s5: 20.82, s6: 27.4, s7: 30.88, s8: 36.3, tanda: 0.4, autisme: 2.07, jelas: 2.81, enam: 3.52, mari: 5.49, tiga: 5.99, sosial: 8.7, mata: 9.94, senyum: 11.22, main: 13.12, kom: 15.08, nama: 16.86, celoteh: 18.16, tunjuk: 19.22, deria: 21.54, bunyi: 23.44, cahaya: 23.88, ulang: 24.9, hilang: 25.56, mahir: 25.82, ingat: 27.68, satu: 28.2, sah: 29.36, jangan: 31.34, catat: 32.42, rakam: 33.46, doktor: 34.7, kesan: 36.3, sokong: 37.42};
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+
+      // garis umur: 12 titik sepanjang laluan, bulan 6-12 menyala
+      const age = document.getElementById("age");
+      for (let m = 0; m <= 12; m++) {
+        const x = 130 + m * 66, y = 420 - Math.sin((m / 12) * Math.PI) * 40;
+        const g = el("g", { class: "am" + (m >= 6 ? " on" : "") }, age);
+        el("circle", { cx: x, cy: y, r: m % 6 ? 13 : 20, fill: "#ffffff" }, g);
+        if (m >= 6) el("circle", { cx: x, cy: y, r: m % 6 ? 17 : 26, fill: "#ffcb3d", class: "lit" }, g);
+        if (m % 6 === 0) { const t = el("text", { x, y: y + 72, "text-anchor": "middle", "font-size": 40, "font-weight": 600, fill: "#17324a", "font-family": "Lexend" }, g); t.textContent = m === 0 ? "Lahir" : m + " bulan"; }
+      }
+      // ladang bunga: warna, kelopak dan tinggi berlainan
+      const fl = document.getElementById("flowers"), cols = ["#ff8f6b", "#35d6c3", "#b9a2ff", "#ffcb3d", "#ffffff", "#f3a9b8"];
+      for (let i = 0; i < 13; i++) {
+        const x = 48 + i * 82, h = 90 + ((i * 47) % 80), n = 5 + (i % 4), r = 17 + ((i * 7) % 9), y = 975 + ((i * 31) % 40);
+        const o = el("g", { transform: `translate(${x} ${y})` }, fl), g = el("g", { class: "fw" }, o);
+        el("path", { d: `M0 0Q${i % 2 ? 14 : -14} ${-h / 2} 0 ${-h}`, fill: "none", stroke: "#4f8f78", "stroke-width": 7, "stroke-linecap": "round" }, g);
+        for (let k = 0; k < n; k++) { const a = (k / n) * Math.PI * 2; el("circle", { cx: Math.cos(a) * r * 1.15, cy: -h + Math.sin(a) * r * 1.15, r: r * 0.78, fill: cols[(i * 5) % 6] }, g); }
+        el("circle", { cx: 0, cy: -h, r: r * 0.7, fill: "#fff1c9", stroke: "#e8b84a", "stroke-width": 3 }, g);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const show = (s, t, d = 0.4) => tl.fromTo(s, { autoAlpha: 0 }, { autoAlpha: 1, duration: d, ease: "power1.out" }, t);
+      const hide = (s, t, d = 0.35) => tl.to(s, { autoAlpha: 0, duration: d, ease: "power1.in" }, t);
+      const pop = (s, t, v = {}) => tl.fromTo(s, { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.55, ease: "back.out(1.6)", ...v }, t);
+      const mark = (s, t) => tl.fromTo(s + " i", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, t);
+      const rise = (s, t) => tl.fromTo(s, { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, t);
+      const leave = (s, t) => tl.to(s, { x: -70, opacity: 0, duration: 0.4, ease: "power2.in" }, t);
+      const sky = (a, b, t) => { tl.to("#sky0", { attr: { "stop-color": a }, duration: 1, ease: "sine.inOut" }, t); tl.to("#sky1", { attr: { "stop-color": b }, duration: 1, ease: "sine.inOut" }, t); };
+      const look = (x, y, t) => tl.to("#pupils", { x, y, duration: 0.45, ease: "power2.inOut" }, t);
+      const mouth = (m, t) => ["flat", "smile", "upset"].forEach((k) => tl.set("#m-" + k, { opacity: k === m ? 1 : 0 }, t));
+
+      // keadaan mula
+      gsap.set(["#call", "#babble", "#sound", "#lamp", "#note", "#phone", "#doc", "#heart2", ".lit"], { transformOrigin: "50% 50%" });
+      gsap.set(".fw", { transformOrigin: "50% 100%" });
+      gsap.set("#baby", { x: 540, y: 990, scale: 1.05, svgOrigin: "0 0" });
+      gsap.set("#mum", { x: 1420, y: 950, scale: 1.04, svgOrigin: "0 0" });
+      gsap.set(["#gaze", "#heart", "#ball", "#call", ".wv", "#babble", "#sound", ".sw", "#lamp", "#arcs", ".bk", "#route", "#note", "#phone", "#doc", "#heart2", ".fw", ".bl", ".lit"], { autoAlpha: 0 });
+      gsap.set("#mum-smile", { opacity: 0 });
+      gsap.set(["#m-flat", "#m-upset"], { opacity: 0 });
+      mouth("smile", 0);
+
+      // gerak asas: awan, nafas, kelip mata
+      tl.fromTo("#clouds", { x: 0 }, { x: -150, duration: 40, ease: "none" }, 0);
+      tl.fromTo("#baby-head", { y: 0 }, { y: 5, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 23 }, 0);
+      [1.7, 4.9, 8.6, 12.4, 16.1, 20.7, 24.9, 29.2, 33.4, 37.6].forEach((t) => tl.to("#eyes", { scaleY: 0.08, transformOrigin: "50% 50%", duration: 0.09, yoyo: true, repeat: 1, ease: "sine.inOut" }, t));
+
+      // 1. PEMBUKA
+      tl.fromTo("#baby-rock", { y: 60, scale: 0.92, svgOrigin: "0 0" }, { y: 0, scale: 1, duration: 0.9, ease: "back.out(1.4)" }, 0);
+      rise(".title-a", T.tanda); rise(".title-b", T.autisme - 0.15); mark(".title-b", T.autisme); rise(".title-c", T.autisme + 0.35);
+      tl.fromTo(".am", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.05, ease: "power2.out" }, T.jelas - 0.2);
+      tl.fromTo(".lit", { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.4, stagger: 0.12, ease: "back.out(2)" }, T.enam);
+      rise(".age", T.jelas); mark(".age", T.enam);
+      look(-7, -2, T.jelas);
+      hide(".am", T.mari - 0.35); leave("#c-intro .in", T.mari - 0.35);
+      sky("#d7e7ee", "#fff0dc", T.mari);
+      tl.to("#baby", { x: 540, y: 975, scale: 1.3, duration: 0.9, ease: "power3.inOut" }, T.mari - 0.35);
+      look(0, -9, T.mari + 0.2);
+      [["#bl1", 200, 40], ["#bl2", 540, -60], ["#bl3", 880, 40]].forEach(([b, x, y], i) => {
+        const t = T.tiga - 0.1 + i * 0.22;
+        tl.fromTo(b, { x, y: 1700, autoAlpha: 1 }, { y, duration: 0.95, ease: "power3.out" }, t);
+        tl.fromTo("#bt" + (i + 1), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, t + 0.5);
+      });
+
+      // 2. SOSIAL
+      const t3 = T.s3 - 0.4;
+      tl.to("#bl1", { y: -720, duration: 0.7, ease: "power2.in" }, t3); tl.to("#bl2", { y: -720, duration: 0.7, ease: "power2.in" }, t3 + 0.06); tl.to("#bl3", { y: -720, duration: 0.7, ease: "power2.in" }, t3 + 0.12);
+      hide(".bl", t3 + 0.8, 0.05); tl.to(".bt", { opacity: 0, duration: 0.3 }, t3);
+      sky("#ffdccb", "#fff3e2", t3);
+      tl.to("#baby", { x: 290, y: 940, scale: 1.05, duration: 0.95, ease: "power3.inOut" }, t3);
+      tl.to("#mum", { x: 752, duration: 1.05, ease: "power3.out" }, t3 + 0.15);
+      look(4, 0, t3 + 0.3);
+      rise("#c-sosial .tag", T.sosial - 0.1); mark("#c-sosial .tag", T.sosial);
+      rise("#c-sosial .r1", T.mata - 0.45); mark("#c-sosial .r1", T.mata);
+      show("#gaze", T.mata - 0.3); tl.to("#gaze", { strokeDashoffset: -130, duration: 2, ease: "none" }, T.mata - 0.3);
+      look(-9, 5, T.mata); mouth("flat", T.mata); tl.to("#baby-head", { rotation: -9, transformOrigin: "50% 100%", duration: 0.6, ease: "power2.inOut" }, T.mata);
+      hide("#gaze", T.senyum - 0.3);
+      rise("#c-sosial .r2", T.senyum - 0.5); mark("#c-sosial .r2", T.senyum);
+      tl.to("#mum-smile", { opacity: 1, duration: 0.2 }, T.senyum - 0.4); tl.to("#mum-soft", { opacity: 0, duration: 0.2 }, T.senyum - 0.4);
+      show("#heart", T.senyum - 0.3);
+      tl.fromTo("#heart", { x: 590, y: 420 }, { x: 450, y: 380, duration: 1.2, ease: "sine.inOut" }, T.senyum - 0.3);
+      hide("#heart", T.senyum + 0.8, 0.5);
+      rise("#c-sosial .r3", T.main - 0.6); mark("#c-sosial .r3", T.main);
+      show("#ball", T.main - 0.5, 0.2);
+      tl.fromTo("#ball", { x: 600, y: 952 }, { x: 492, y: 952, duration: 0.9, ease: "power2.out" }, T.main - 0.5);
+      tl.fromTo("#ball-spin", { rotation: 0, svgOrigin: "0 0" }, { rotation: -140, duration: 0.9, ease: "power2.out" }, T.main - 0.5);
+
+      // 3. KOMUNIKASI
+      const t4 = T.s4 - 0.4;
+      leave("#c-sosial .in", t4); hide("#ball", t4);
+      sky("#bfe6e4", "#f1f7ea", t4);
+      tl.to("#baby-head", { rotation: 0, duration: 0.6, ease: "power2.inOut" }, t4); look(-6, 0, t4 + 0.1);
+      rise("#c-kom .tag", T.kom - 0.1); mark("#c-kom .tag", T.kom);
+      pop("#call", T.nama - 0.55);
+      tl.fromTo(".wv", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, stagger: 0.16 }, T.nama - 0.3); hide(".wv", T.celoteh - 0.4);
+      rise("#c-kom .r1", T.nama - 0.6); mark("#c-kom .r1", T.nama);
+      look(-9, 3, T.nama); hide("#call", T.celoteh - 0.35);
+      rise("#c-kom .r2", T.celoteh - 0.45); mark("#c-kom .r2", T.celoteh);
+      pop("#babble", T.celoteh - 0.3);
+      tl.fromTo(".bd", { opacity: 0.25 }, { opacity: 1, duration: 0.3, stagger: 0.28, ease: "sine.inOut" }, T.celoteh); hide("#babble", T.tunjuk - 0.2);
+      rise("#c-kom .r3", T.tunjuk - 0.45); mark("#c-kom .r3", T.tunjuk);
+      tl.to("#mum-arm", { rotation: 96, svgOrigin: "-92 -240", duration: 0.5, ease: "power2.out" }, T.tunjuk - 0.3);
+      tl.to("#mum-arm", { rotation: 74, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, T.tunjuk + 0.25);
+
+      // 4. DERIA
+      const t5 = T.s5 - 0.4;
+      leave("#c-kom .in", t5);
+      sky("#ddd3f6", "#fbf1ea", t5);
+      tl.to("#mum", { x: 1420, duration: 0.8, ease: "power2.in" }, t5); tl.to("#mum-arm", { rotation: 0, duration: 0.3 }, T.s5 + 0.6);
+      tl.to("#baby", { x: 440, y: 945, scale: 1.12, duration: 0.95, ease: "power3.inOut" }, t5 + 0.1); look(0, 0, t5 + 0.3);
+      rise("#c-deria .tag", T.deria - 0.1); mark("#c-deria .tag", T.deria);
+      rise("#c-deria .r1", T.bunyi - 0.6); mark("#c-deria .r1", T.bunyi);
+      pop("#sound", T.bunyi - 0.25);
+      tl.fromTo(".sw", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, stagger: 0.14 }, T.bunyi - 0.05);
+      pop("#lamp", T.cahaya - 0.2);
+      mouth("upset", T.bunyi); tl.to("#arm-l", { rotation: 128, svgOrigin: "-70 -160", duration: 0.5, ease: "power2.inOut" }, T.bunyi + 0.1); tl.to("#arm-r", { rotation: -128, svgOrigin: "70 -160", duration: 0.5, ease: "power2.inOut" }, T.bunyi + 0.1);
+      const q = T.ulang - 0.55;
+      hide(["#sound", "#lamp"], q); tl.to(["#arm-l", "#arm-r"], { rotation: 0, duration: 0.45, ease: "power2.inOut" }, q); mouth("flat", q + 0.2);
+      rise("#c-deria .r2", q); mark("#c-deria .r2", T.ulang);
+      show("#arcs", T.ulang - 0.2);
+      tl.to("#baby-rock", { rotation: 7, svgOrigin: "0 0", duration: 0.28, ease: "sine.inOut" }, q + 0.2);
+      tl.to("#baby-rock", { rotation: -7, duration: 0.42, ease: "sine.inOut", yoyo: true, repeat: 3 }, q + 0.48);
+      tl.to("#baby-rock", { rotation: 0, duration: 0.3, ease: "sine.inOut" }, q + 2.16); hide("#arcs", T.hilang - 0.3);
+      rise("#c-deria .r3", T.hilang - 0.1); mark("#c-deria .r3", T.mahir);
+     
+      tl.fromTo(".bk", { autoAlpha: 0, y: -60 }, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.1, ease: "power2.out" }, T.hilang - 0.35);
+      look(8, -2, T.hilang);
+      tl.to(".bk:nth-child(3)", { y: -130, x: 40, rotation: 16, autoAlpha: 0, duration: 1.1, ease: "power1.inOut" }, T.mahir + 0.1);
+
+      // 5. INGAT
+      const t6 = T.s6 - 0.4;
+      leave("#c-deria .in", t6); hide(".bk", t6);
+      sky("#cfe8d6", "#fff6dc", t6);
+      tl.to("#baby", { x: 540, y: 965, scale: 1.2, duration: 0.95, ease: "power3.inOut" }, t6); look(0, -4, t6 + 0.4); mouth("smile", t6 + 0.6);
+      rise("#c-ingat .m0", T.ingat - 0.1);
+      rise("#c-ingat .m1", T.satu - 0.15); mark("#c-ingat .m1", T.satu + 0.05); rise("#c-ingat .m2", T.sah - 0.35); 
+      tl.fromTo(".fw", { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "back.out(1.7)", stagger: { each: 0.09, from: 3 } }, T.satu);
+
+      // 6. TINDAKAN
+      const t7 = T.s7 - 0.4;
+      leave("#c-ingat .in", t7);
+      sky("#cfe3f2", "#fff2dd", t7);
+      tl.to("#baby", { y: 2400, duration: 0.7, ease: "power2.in" }, t7);
+      rise("#c-aksi .m0", T.jangan - 0.1); mark("#c-aksi .m0", T.jangan + 0.1);
+     
+      pop("#note", T.catat - 0.2); rise("#c-aksi .p1", T.catat - 0.15); mark("#c-aksi .p1", T.catat);
+      tl.fromTo(".ln", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.28, stagger: 0.24, ease: "none" }, T.catat + 0.1);
+      tl.fromTo("#pen", { x: -78, y: -46 }, { x: 78, y: -46, duration: 0.28, ease: "none" }, T.catat + 0.1); tl.to("#pen", { x: 34, y: 62, duration: 0.5, ease: "sine.inOut" }, T.catat + 0.38);
+      pop("#phone", T.rakam - 0.2); rise("#c-aksi .p2", T.rakam - 0.15); mark("#c-aksi .p2", T.rakam);
+      tl.fromTo("#rec", { opacity: 1 }, { opacity: 0.35, duration: 0.7, yoyo: true, repeat: 5, ease: "sine.inOut" }, T.rakam);
+      show("#route", T.rakam - 0.2);
+      pop("#doc", T.doktor - 0.35); rise("#c-aksi .p3", T.doktor - 0.3); mark("#c-aksi .p3", T.doktor);
+
+      // 7. PENUTUP
+      const t8 = T.s8 - 0.45;
+      hide(["#note", "#phone", "#doc", "#route"], t8, 0.3); leave("#c-aksi .in", t8);
+      sky("#ffe0c8", "#fff6df", t8);
+      tl.set("#baby", { x: 290, scale: 1.05 }, t8 + 0.02); tl.fromTo("#baby", { y: 2400 }, { y: 965, duration: 0.8, ease: "power3.out", immediateRender: false }, t8 + 0.04);
+      tl.fromTo("#mum", { x: 1420 }, { x: 680, duration: 1.05, ease: "power3.out", immediateRender: false }, t8 + 0.02);
+      look(9, -5, t8 + 0.8);
+      rise("#c-akhir .m1", T.kesan - 0.2); mark("#c-akhir .m1", T.kesan); rise("#c-akhir .m2", T.sokong - 0.2); mark("#c-akhir .m2", T.sokong);
+      pop("#heart2", T.sokong + 0.5); tl.to("#heart2", { scale: 1.14, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, T.sokong + 1.1);
+      tl.fromTo("#c-akhir .foot", { opacity: 0 }, { opacity: 1, duration: 0.4 }, t8 + 0.4);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
