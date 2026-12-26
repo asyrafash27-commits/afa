@@ -11,7 +11,7 @@ def tulis(s, size, y, fill, stroke, sw):
     ImageDraw.Draw(im).text((W/2, y), s, font=f, anchor='mm', fill=fill, stroke_width=sw, stroke_fill=stroke); return im
 lap = [(a, b, tulis(s, 60, 985, '#FFFFFF', '#2A1B3D', 7), .12) for a, b, s in SK]
 lap.append((.25, 2.6, tulis('Dunia Adam', 170, 175, '#FFC02E', '#5A2A6B', 14), .35))
-e = tulis('Fahami. Sokong. Sayangi.', 118, 175, '#FFFFFF', '#5A2A6B', 12); lap.append((47.9, 60, e, .35))
+e = tulis('Fahami. Sokong. Sayangi.', 118, 175, '#FFFFFF', '#5A2A6B', 12); lap.append((48.2, 60, e, .35))
 p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(F), '-i', '-', '-i', au, '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000', '-t', '50', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 for i in range(1200):
     im = Image.open(f'{fr}/{i:04d}.jpg').convert('RGB').resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 60, 2)); t = i/F

@@ -24,7 +24,7 @@ def say(emo,text,seed,out,nfe=16,cfg=2.0,speed=1.0):
 PILIH = [('hangat', 'Ini Adam. Umurnya tujuh tahun.', .72, 3), ('gembira', 'Dunianya sentiasa bergerak laju!', .88, 4), ('gembira', 'Buku ini belum habis, mainan itu sudah memanggil!', .9, 4),
  ('risau', 'Ibu dan ayah keliru. Kenapa Adam tidak mahu dengar?', .85, 2), ('hangat', 'Lalu mereka belajar. Adam bukan nakal, dan bukan malas.', .72, 1),
  ('hangat', 'Otaknya bekerja dengan cara yang berbeza. Itulah, A D H D.', .72, 3), ('hangat', 'Mereka mula mencuba. Satu arahan pada satu masa. Jadual bergambar.', .72, 1),
- ('gembira', 'Dan masa rehat untuk bergerak!', .88, 4), ('gembira', 'Sedikit demi sedikit, Adam berjaya! Dan setiap usahanya dipuji.', .92, 4), ('hangat', 'Adam tidak perlu diubah. Adam perlu difahami.', .66, 3)]
+ ('gembira', 'Dan masa rehat untuk bergerak!', .88, 4), ('gembira', 'Sedikit demi sedikit, Adam berjaya! Dan setiap usahanya dipuji.', .92, 4), ('bisik', 'Adam... tidak perlu diubah. Adam... perlu difahami.', .62, 1)]  # ayat akhir: nfe=20
 if __name__ == '__main__':
     init(); os.makedirs('suara', exist_ok=True)
     for i, (e, t, sp, seed) in enumerate(PILIH): say(e, t, seed, f'suara/{i}.wav', speed=sp)

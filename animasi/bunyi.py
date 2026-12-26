@@ -2,12 +2,12 @@
 import sys, numpy as np, scipy.io.wavfile as W
 from scipy.signal import resample_poly, fftconvolve, butter, sosfilt
 SR = 48000; N = SR*50; vo, out = sys.argv[1:3]
-MULA = [.9, 3.4, 5.9, 12.0, 18.0, 24.1, 30.0, 35.0, 38.3, 44.5]
+MULA = [.9, 3.4, 5.9, 12.0, 18.0, 24.1, 30.0, 35.0, 38.3, 43.85]
 V = np.zeros(N); env = np.zeros(N)
 for i, t in enumerate(MULA):
     sr, a = W.read(f'{vo}/{i}.wav'); g = np.gcd(SR, sr); a = resample_poly(a/32768, SR//g, sr//g)
     a = sosfilt(butter(2, 90, 'high', fs=SR, output='sos'), a); a *= .11/np.sqrt((a[abs(a) > .02]**2).mean())
-    s = int(t*SR); V[s:s+len(a)] += a; env[s:s+len(a)] = 1
+    a *= .85 if i == 9 else 1; s = int(t*SR); V[s:s+len(a)] += a; env[s:s+len(a)] = 1
 env = np.convolve(env[::480], np.ones(35)/35, 'same').repeat(480)[:N]
 Mx = np.zeros((N, 2))
 def put(t, x, pan=0, g=1):

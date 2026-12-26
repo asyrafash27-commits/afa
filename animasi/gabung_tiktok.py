@@ -22,9 +22,9 @@ def tulis(s, size, y, fill, stroke, sw, lebar):
     sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sh.putalpha(im.getchannel('A').point(lambda v: v*6//10).filter(ImageFilter.GaussianBlur(9)))
     sh.alpha_composite(im); return sh
 lap = [(a, b, tulis(s, 74, 1325, '#FFFFFF', '#2A1B3D', 8, 24), .12) for a, b, s in SK]
-lap.append((0, 48.5, tulis('Dunia Adam', 136, 290, '#FFC02E', '#5A2A6B', 12, 30), .01))
-lap.append((0, 48.5, tulis('Kisah seorang anak ADHD', 58, 405, '#FFFFFF', '#5A2A6B', 6, 40), .01))
-lap.append((48.5, 60, tulis('Fahami. Sokong. Sayangi.', 118, 260, '#FFFFFF', '#5A2A6B', 12, 16), .3))
+lap.append((0, 48.2, tulis('Dunia Adam', 136, 290, '#FFC02E', '#5A2A6B', 12, 30), .01))
+lap.append((0, 48.2, tulis('Kisah seorang anak ADHD', 58, 405, '#FFFFFF', '#5A2A6B', 6, 40), .01))
+lap.append((48.2, 60, tulis('Fahami. Sokong. Sayangi.', 118, 260, '#FFFFFF', '#5A2A6B', 12, 16), .3))
 mask = Image.new('L', (W, VH), 255)
 def bingkai(i):
     src = Image.open(f'{fr}/{i:04d}.jpg').convert('RGB'); t = i/F
