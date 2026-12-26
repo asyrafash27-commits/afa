@@ -3,10 +3,10 @@ import sys, subprocess, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 fr, au, out = sys.argv[1:4]; W, H = 1920, 1080; F = 24
 D = os.path.dirname(os.path.abspath(__file__)); fon = lambda s: ImageFont.truetype(D+'/fon.ttf', s)
-SK = [(0.8, 3.6, 'Ini Adam. Umurnya tujuh tahun.'), (3.6, 6.05, 'Dunianya sentiasa bergerak laju.'), (6.8, 10.4, 'Buku ini belum habis, mainan itu sudah memanggil.'),
- (11.9, 13.6, 'Ibu dan ayah keliru.'), (13.65, 15.8, 'Kenapa Adam tidak mahu dengar?'), (17.9, 19.15, 'Lalu mereka belajar.'), (19.15, 21.8, 'Adam bukan nakal, dan bukan malas.'),
- (24.1, 26.95, 'Otaknya bekerja dengan cara yang berbeza.'), (26.95, 29, 'Itulah ADHD.'), (30, 31.55, 'Mereka mula mencuba.'), (31.6, 33.65, 'Satu arahan pada satu masa.'), (33.7, 35.1, 'Jadual bergambar.'), (35.1, 37.1, 'Dan masa rehat untuk bergerak.'),
- (38.4, 40.8, 'Sedikit demi sedikit, Adam berjaya.'), (40.9, 43.2, 'Dan setiap usahanya dipuji.'), (44.5, 46.1, 'Adam tidak perlu diubah.'), (46.1, 47.8, 'Adam perlu difahami.')]
+SK = [(1.1, 3.2, 'Ini Adam. Umurnya tujuh tahun.'), (3.75, 6.1, 'Dunianya sentiasa bergerak laju.'), (6.95, 10.3, 'Buku ini belum habis, mainan itu sudah memanggil.'),
+ (12.4, 13.9, 'Ibu dan ayah keliru.'), (14, 15.9, 'Kenapa Adam tidak mahu dengar?'), (18.2, 19.6, 'Lalu mereka belajar.'), (19.65, 22.2, 'Adam bukan nakal, dan bukan malas.'),
+ (24.4, 26.8, 'Otaknya bekerja dengan cara yang berbeza.'), (26.85, 28.8, 'Itulah ADHD.'), (30.2, 31.6, 'Mereka mula mencuba.'), (31.65, 33.5, 'Satu arahan pada satu masa.'), (33.6, 34.95, 'Jadual bergambar.'), (35.4, 37.8, 'Dan masa rehat untuk bergerak.'),
+ (38.6, 41.6, 'Sedikit demi sedikit, Adam berjaya.'), (41.7, 43.7, 'Dan setiap usahanya dipuji.'), (44.8, 46.55, 'Adam tidak perlu diubah.'), (46.6, 48.2, 'Adam perlu difahami.')]
 def tulis(s, size, y, fill, stroke, sw):
     im = Image.new('RGBA', (W, H)); f = fon(size); sh = Image.new('RGBA', (W, H))
     ImageDraw.Draw(sh).text((W/2, y+5), s, font=f, anchor='mm', fill=(0, 0, 0, 150), stroke_width=sw, stroke_fill=(0, 0, 0, 150))

@@ -1,11 +1,11 @@
-"""Narasi (suara Bunga, Melayu Malaysia) + muzik & kesan bunyi disintesis. python bunyi.py DIR_VO OUT.wav"""
+"""Narasi beremosi (Malaysian F5-TTS) + muzik & kesan bunyi disintesis. python bunyi.py DIR_VO OUT.wav"""
 import sys, numpy as np, scipy.io.wavfile as W
 from scipy.signal import resample_poly, fftconvolve, butter, sosfilt
 SR = 48000; N = SR*50; vo, out = sys.argv[1:3]
-MULA = [.8, 6.8, 11.9, 17.9, 24.1, 30.0, 38.4, 44.5]
+MULA = [.9, 3.4, 5.9, 12.0, 18.0, 24.1, 30.0, 35.0, 38.3, 44.5]
 V = np.zeros(N); env = np.zeros(N)
 for i, t in enumerate(MULA):
-    sr, a = W.read(f'{vo}/{i}.wav'); g = np.gcd(SR, sr); a = resample_poly(a.astype(float), SR//g, sr//g)
+    sr, a = W.read(f'{vo}/{i}.wav'); g = np.gcd(SR, sr); a = resample_poly(a/32768, SR//g, sr//g)
     a = sosfilt(butter(2, 90, 'high', fs=SR, output='sos'), a); a *= .11/np.sqrt((a[abs(a) > .02]**2).mean())
     s = int(t*SR); V[s:s+len(a)] += a; env[s:s+len(a)] = 1
 env = np.convolve(env[::480], np.ones(35)/35, 'same').repeat(480)[:N]
@@ -49,7 +49,7 @@ for x in np.concatenate([np.arange(40.2, 43.2, .143), np.arange(40.27, 43.2, .14
     put(x+rng.uniform(0, .02), sosfilt(butter(2, [900, 3500], 'band', fs=SR, output='sos'), rng.normal(size=len(t))*np.exp(-t*160)), rng.uniform(-.5, .5), .16)
 ir = rng.normal(size=(int(1.1*SR), 2))*np.exp(-np.arange(int(1.1*SR))/SR*5)[:, None]; ir /= np.sqrt((ir**2).sum(0))
 wet = np.stack([fftconvolve(Mx[:, c], ir[:, c])[:N] for c in (0, 1)], 1)
-Y = (Mx*.85+wet*.22)*(1-.55*env[:, None])*.8+V[:, None]*1.25
+Y = (Mx*.85+wet*.22)*(1-.6*env[:, None])*.8+V[:, None]*1.25
 Y[-int(.5*SR):] *= np.linspace(1, 0, int(.5*SR))[:, None]
 Y = np.tanh(Y/np.abs(Y).max()*1.3)/np.tanh(1.3)*.89
 W.write(out, SR, (Y*32767).astype(np.int16))
