@@ -1,6 +1,6 @@
 """Hasilkan video TikTok daripada skrip JSON.  Guna: python3 scripts/buat_video.py skrip/video01.json
 Perlu: ffmpeg, pip install edge-tts pillow numpy opencv-python-headless fonttools brotli"""
-import asyncio, html, json, os, re, subprocess, sys, urllib.request
+import asyncio, difflib, html, json, os, re, subprocess, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import cv2, edge_tts, numpy as np
@@ -164,6 +164,56 @@ async def tts(text, rate, path):
     return [(a, b, w) for (a, b, _), w in zip(times, script)]
 
 
+def align(wav, script):
+    """Masa setiap perkataan skrip dalam rakaman (whisper + padanan dengan skrip)."""
+    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+    from faster_whisper import WhisperModel
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+    segs, _ = WhisperModel("small", compute_type="int8").transcribe(
+        a, language="ms", word_timestamps=True, condition_on_previous_text=False, initial_prompt=" ".join(script))
+    heard = [(w.start, w.end, w.word.strip()) for s in segs for w in s.words]
+    print("Didengar:", " ".join(h[2] for h in heard))
+    norm = lambda x: re.sub(r"\W", "", x).lower()
+    times = [None] * len(script)
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(
+            None, [norm(w) for w in script], [norm(h[2]) for h in heard], autojunk=False).get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                times[i1 + k] = heard[j1 + k][:2]
+        elif i2 > i1:                                  # tidak sepadan: bahagi masa ikut panjang perkataan
+            print("  SEMAK:", script[i1:i2], "<- didengar", [h[2] for h in heard[j1:j2]])
+            t0 = heard[j1][0] if j2 > j1 else heard[max(0, j1 - 1)][1]
+            t1 = heard[j2 - 1][1] if j2 > j1 else heard[min(j1, len(heard) - 1)][0]
+            c = np.cumsum([0] + [len(w) for w in script[i1:i2]]) / sum(len(w) for w in script[i1:i2])
+            for k in range(i2 - i1):
+                times[i1 + k] = (t0 + (t1 - t0) * c[k], t0 + (t1 - t0) * c[k + 1])
+    # sempadan ayat = senyap paling panjang berhampiran masa whisper
+    n = 320
+    e = 20 * np.log10(np.sqrt((a[:len(a) // n * n].reshape(-1, n) ** 2).mean(1)) + 1e-9)
+    loud = e > np.percentile(e, 95) - 32
+    edge = np.flatnonzero(loud) * 0.02
+    out, i = [], 0
+    ends = [k for k, w in enumerate(script) if w[-1] in ".!?"]
+    bounds = [(0, edge[0])]
+    for k in ends[:-1]:
+        lo, hi = max(0, times[k][1] - 0.35), times[k + 1][0] + 1.0
+        best = run = (lo, lo)
+        for f in range(int(lo / 0.02), min(len(loud), int(hi / 0.02))):
+            run = (run[0], (f + 1) * 0.02) if not loud[f] else ((f + 1) * 0.02,) * 2
+            best = max(best, run, key=lambda q: q[1] - q[0])
+        bounds.append(best)
+    bounds.append((edge[-1] + 0.02, len(a) / 16000))
+    for q, k in enumerate(ends):
+        start, stop = bounds[q][1], bounds[q + 1][0]
+        ws = [(max(start, min(times[x][0], stop)), max(start, min(times[x][1], stop)), script[x]) for x in range(i, k + 1)]
+        ws[0], ws[-1] = (start, *ws[0][1:]), (ws[-1][0], stop, ws[-1][2])
+        out.append((max(bounds[q][0], start - 0.1), min(bounds[q + 1][1], stop + 0.2), ws))
+        i = k + 1
+    return out                                         # [(mula klip, tamat klip, perkataan)] setiap ayat
+
+
 def subtitles(words, t0, t_end):
     """Kumpulan 2-5 perkataan, putus pada tanda baca; perkataan semasa berwarna kuning."""
     f, groups, cur = font(800, 74), [], []
@@ -189,23 +239,36 @@ def main():
     spec = json.loads(Path(sys.argv[1]).read_text())
     stem, rate = Path(spec["output"]).stem, spec.get("kelajuan", "+0%")
     photos = fetch(list(dict.fromkeys(c for b in spec["babak"] for c in b["gambar"])))
+    gap, lead = spec.get("jeda", {}), LEAD
+    tail, hold = gap.get("babak", TAIL), gap.get("akhir", END_HOLD)
+    if "rakaman" in spec:
+        wav = CACHE / spec["rakaman"]
+        sents = align(wav, " ".join(b["suara"] for b in spec["babak"]).split())
     t, shots, titles, subs, clips = 0.0, [], [], [], []
     for n, b in enumerate(spec["babak"]):
-        mp3 = CACHE / f"{stem}-{n + 1}.mp3"
-        words = asyncio.run(tts(b["suara"], rate, mp3))
+        if "rakaman" in spec:
+            words, pos = [], 0.0
+            while len(words) < len(b["suara"].split()):
+                a, z, ws = sents.pop(0)
+                clips.append((wav, t + lead + pos, a, z - a))
+                words += [(x - a + pos, y - a + pos, w) for x, y, w in ws]
+                pos += z - a + gap.get("ayat", 0.4)
+        else:
+            mp3 = CACHE / f"{stem}-{n + 1}.mp3"
+            words = asyncio.run(tts(b["suara"], rate, mp3))
+            clips.append((mp3, t + lead, 0, words[-1][1] + 0.3))
         last = n == len(spec["babak"]) - 1
-        dur = LEAD + words[-1][1] + (END_HOLD if last else TAIL)
+        dur = lead + words[-1][1] + (hold if last else tail)
         # tukar gambar pada permulaan ayat (atau perkataan) yang paling hampir dengan bahagian sama rata
         k, cuts = len(b["gambar"]), [t]
         starts = [words[i][0] for i in range(1, len(words)) if words[i - 1][2][-1] in ".!?"]
         for j in range(1, k):
             pool = starts if len(starts) >= k - 1 else [w[0] for w in words[1:]]
-            cuts.append(t + LEAD - 0.2 + min(pool, key=lambda s: abs(s - dur * j / k)))
+            cuts.append(t + lead - 0.2 + min(pool, key=lambda s: abs(s - dur * j / k)))
         for c, a, z in zip(b["gambar"], cuts, cuts[1:] + [t + dur]):
             shots.append((a, z, Photo(photos[c], spec.get("fokus_x", {}).get(c, 0.5))))
         titles.append((t, t + dur, title(b["teks"])))
-        subs += subtitles(words, t + LEAD, t + dur)
-        clips.append((mp3, t + LEAD, words[-1][1] + 0.3))
+        subs += subtitles(words, t + lead, t + dur)
         t += dur
     total = t
     print(f"Tempoh: {total:.1f}s")
@@ -216,9 +279,11 @@ def main():
     out = ROOT / "output" / spec["output"]
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
     flt = ""
-    for i, (p, at, length) in enumerate(clips):
+    for i, (p, at, src, length) in enumerate(clips):
         cmd += ["-i", str(p)]
-        flt += f"[{i + 1}:a]atrim=0:{length:.3f},aresample=48000,adelay={round(at * 1000)}:all=1[a{i}];"
+        flt += (f"[{i + 1}:a]atrim={src:.3f}:{src + length:.3f},asetpts=PTS-STARTPTS,"
+                f"aresample=48000,aformat=channel_layouts=mono,afade=t=in:d=0.02,afade=t=out:st={length - 0.05:.3f}:d=0.05,"
+                f"adelay={round(at * 1000)}:all=1[a{i}];")
     flt += "".join(f"[a{i}]" for i in range(len(clips)))
     flt += f"amix={len(clips)}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo,apad[a]"
     cmd += ["-filter_complex", flt, "-map", "0:v", "-map", "[a]", "-t", f"{total:.3f}",

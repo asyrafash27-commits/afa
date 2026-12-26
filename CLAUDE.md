@@ -38,3 +38,14 @@ Pengguna tidak akan merakam suara.
 4. Semak tempoh dan bingkai. Jika kurang 45 saat, perlahankan `kelajuan`; jangan tambah ayat.
 
 edge-tts memerlukan akses rangkaian ke `speech.platform.bing.com` (persekitaran "afa").
+
+## Rakaman suara Cikgu Osman (digunakan untuk video01)
+
+Jika ada rakaman untuk sesuatu video, guna suara itu dan bukan edge-tts.
+Hanya bersihkan bunyi bising; jangan ubah kelajuan atau tiru suara.
+
+1. Muat turun rakaman dari folder Drive dan tukar ke wav 48k mono
+2. Bersihkan: `python .claude/skills/abah/scripts/enhance_voice.py masuk.wav .cache/suaraNN.wav`
+   (`pip install torch torchaudio clearvoice faster-whisper`; guna venv berasingan)
+3. Dalam JSON: `"rakaman": "suaraNN.wav"` dan `"jeda": {"ayat", "babak", "akhir"}` dalam saat untuk cukup 45 saat
+4. `suara` dalam JSON mesti sama dengan apa yang disebut; semak baris "SEMAK" yang dicetak
