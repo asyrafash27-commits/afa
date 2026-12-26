@@ -1,0 +1,17 @@
+{
+  "output": "video01.mp4",
+  "tajuk": "Jom ke Brunei!",
+  "kapsyen": "Perjalanan ilmu bermula! #CikguOsman #PendidikanKhas #Brunei #QIU",
+  "kelajuan": "-16%",
+  "fokus_x": {"WA0007": 0.42},
+  "babak": [
+    {"gambar": ["WA0084"], "teks": "Educational Visit to Brunei Darussalam",
+     "suara": "Assalamualaikum! Saya Cikgu Osman. Jom ikut saya ke Brunei Darussalam!"},
+    {"gambar": ["1028-070623", "WA0007"], "teks": "27–31 Okt 2026",
+     "suara": "Saya Pensyarah Kanan Pendidikan Khas di QUEST International University. Dari 27 hingga 31 Oktober 2026, kami mengadakan lawatan akademik ke Brunei."},
+    {"gambar": ["1028-095547", "1029-092043"], "teks": "Lihat · Belajar · Berkongsi",
+     "suara": "Kami melawat pusat komuniti, sekolah dan universiti. Kami melihat sendiri bagaimana insan berkeperluan khas dibimbing dan diberi peluang."},
+    {"gambar": ["1028-133652"], "teks": "10 video, 1 perjalanan",
+     "suara": "Ada sepuluh video untuk anda. Ikuti saya supaya tidak terlepas!"}
+  ]
+}

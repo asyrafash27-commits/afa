@@ -1,0 +1,40 @@
+# Projek video TikTok: Educational Visit to Brunei Darussalam (27–31 Oktober 2026)
+
+Akaun: Cikgu Osman, Pensyarah Kanan Pendidikan Khas, QUEST International University
+
+Video dihasilkan satu demi satu daripada gambar dalam folder Drive "Kerja tiktok".
+Pautan folder disimpan dalam fail `.drive-folder` (tidak di-commit kerana repo ini awam).
+Jika fail itu tiada, minta pautan daripada pengguna. Jangan commit pautan, gambar atau video.
+
+**Jangan buat sesuatu video sehingga pengguna memberi skrip untuk video itu.**
+Pengguna tidak akan merakam suara.
+
+## Peraturan video
+
+- MP4 menegak 1080x1920, 30fps, H.264 + AAC
+- 45–55 saat, maksimum 60 saat
+- Suara text-to-speech: edge-tts, `ms-MY-OsmanNeural`
+- Tempoh babak ikut panjang audio
+- Sarikata ikut suara, besar dan jelas, dalam zon selamat TikTok
+- TEKS dalam skrip = tajuk besar pada skrin
+- Jangan potong kepala; gambar melintang diletakkan atas latar kabur
+- Zoom perlahan dan peralihan lembut
+- Muzik latar perlahan hanya jika ada fail muzik dalam folder
+- Kekalkan pelekat penutup muka kanak-kanak
+- Jangan tambah fakta di luar skrip
+- Simpan dalam folder `output/` (video01.mp4, video02.mp4, ...), dan tunjukkan kapsyen selepas siap
+- Jika gambar tidak dijumpai, beritahu pengguna
+
+## Nama gambar
+
+- `WA####` = `IMG-20261028-WA####` (jika ditanda 1029: `IMG-20261029-WA####`)
+- `1028-######` = `IMG_20261028_######` (sama untuk 1029 dan 1030)
+
+## Cara hasilkan video
+
+1. Tulis skrip ke `skrip/videoNN.json` (ikut format `skrip/video01.json`)
+2. `pip install edge-tts pillow numpy opencv-python-headless fonttools brotli`
+3. `python3 scripts/buat_video.py skrip/videoNN.json`
+4. Semak tempoh dan bingkai. Jika kurang 45 saat, perlahankan `kelajuan`; jangan tambah ayat.
+
+edge-tts memerlukan akses rangkaian ke `speech.platform.bing.com` (persekitaran "afa").
