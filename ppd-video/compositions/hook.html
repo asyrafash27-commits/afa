@@ -1,0 +1,29 @@
+<template>
+<style>
+@font-face{font-family:'LG';font-weight:400;src:url('assets/fonts/league-gothic-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Pop';font-weight:500;src:url('assets/fonts/poppins-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Pop';font-weight:600;src:url('assets/fonts/poppins-latin-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Pop';font-weight:700;src:url('assets/fonts/poppins-latin-700-normal.woff2') format('woff2');}
+@font-face{font-family:'Pop';font-weight:800;src:url('assets/fonts/poppins-latin-800-normal.woff2') format('woff2');}
+:root{--crimson:#E0305C;--ivory:#FFF4E6;--gold:#F0BC5E;--ink:rgba(16,12,17,.80)}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;font-family:'Pop'}
+#hook-rel{position:absolute;left:120px;width:720px;top:960px;text-align:center}
+#hook-rel span{display:inline-block;background:var(--crimson);color:var(--ivory);font-family:'LG';font-size:190px;line-height:.92;padding:14px 40px 4px;text-transform:uppercase}
+#hook-flash{position:absolute;inset:0;background:var(--ivory);opacity:0}
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+<div id="hook-flash" data-layout-ignore></div><div id="hook-rel"><span id="hook-relt">Relevan?</span></div>
+</div>
+<script>
+(() => {
+const tl = gsap.timeline({ paused: true });
+const at = t => +(t - 0).toFixed(3); // masa filem -> masa babak
+tl.fromTo("#hook-relt",{opacity:0,scale:1.9,rotation:-7},{opacity:1,scale:1,rotation:-3,duration:.2,ease:"power4.in"},at(.62));
+tl.to("#hook-flash",{opacity:.32,duration:.03},at(.8)); tl.to("#hook-flash",{opacity:0,duration:.25,ease:"power2.out"},at(.84));
+tl.to("#hook-relt",{opacity:0,scale:.8,duration:.16,ease:"power3.in"},at(1.7));
+
+window.__timelines["hook"] = tl;
+})();
+</script>
+</template>

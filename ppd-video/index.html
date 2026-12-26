@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/><title>Adakah PPD masih relevan?</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:'LG';font-weight:400;src:url('assets/fonts/league-gothic-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Pop';font-weight:500;src:url('assets/fonts/poppins-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Pop';font-weight:600;src:url('assets/fonts/poppins-latin-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Pop';font-weight:700;src:url('assets/fonts/poppins-latin-700-normal.woff2') format('woff2');}
+@font-face{font-family:'Pop';font-weight:800;src:url('assets/fonts/poppins-latin-800-normal.woff2') format('woff2');}
+:root{--crimson:#E0305C;--ivory:#FFF4E6;--gold:#F0BC5E;--ink:rgba(16,12,17,.80)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0c090c}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#cam{position:absolute;inset:0;transform-origin:480px 520px}
+#cam video{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.behind{position:absolute;left:0;width:960px;text-align:center;font-family:'LG';text-transform:uppercase;color:var(--ivory);z-index:2;line-height:1;white-space:nowrap}
+#b-ppd{top:150px;font-size:640px}
+#b-depan{top:300px;font-size:244px;color:var(--gold)}
+#scrim{position:absolute;inset:0;z-index:4;background:linear-gradient(180deg,rgba(8,5,9,.25) 0,rgba(8,5,9,0) 620px,rgba(8,5,9,0) 1000px,rgba(8,5,9,.26) 1180px,rgba(8,5,9,.5) 1920px)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="73.0" data-width="1080" data-height="1920">
+<div id="cam">
+<video id="talk" class="clip" src="assets/talk.mp4" data-start="0" data-duration="69.8" data-track-index="0" muted playsinline  data-color-grading='{"preset": "skin-soft", "intensity": 0.5, "adjust": {"contrast": 0.05, "highlights": -0.06, "shadows": 0.05, "temperature": 0.04, "vibrance": 0.05}, "details": {"vignette": 0.05, "grain": 0.03}}' style="z-index:1"></video>
+<div class="behind clip" id="b-ppd" data-start="0" data-duration="1.9333" data-track-index="1"><span id="b-ppd-t" style="display:inline-block">PPD</span></div>
+<div class="behind clip" id="b-depan" data-start="52.5" data-duration="2.967" data-track-index="1"><span id="b-depan-t" style="display:inline-block">Ke hadapan</span></div>
+<video id="cut-hook" class="clip" src="assets/cut-hook.webm" data-start="0" data-duration="1.9333" data-track-index="2" muted playsinline data-layout-allow-occlusion data-color-grading='{"preset": "skin-soft", "intensity": 0.5, "adjust": {"contrast": 0.05, "highlights": -0.06, "shadows": 0.05, "temperature": 0.04, "vibrance": 0.05}, "details": {"vignette": 0.05, "grain": 0.03}}' style="z-index:3"></video>
+<video id="cut-depan" class="clip" src="assets/cut-depan.webm" data-start="50.1333" data-duration="5.3334" data-track-index="2" muted playsinline data-layout-allow-occlusion data-color-grading='{"preset": "skin-soft", "intensity": 0.5, "adjust": {"contrast": 0.05, "highlights": -0.06, "shadows": 0.05, "temperature": 0.04, "vibrance": 0.05}, "details": {"vignette": 0.05, "grain": 0.03}}' style="z-index:3"></video>
+</div>
+<div id="scrim"></div>
+<div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="4.45" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="nama" data-composition-id="nama" data-composition-src="compositions/nama.html" data-start="4.75" data-duration="1.85" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="relevan" data-composition-id="relevan" data-composition-src="compositions/relevan.html" data-start="6.62" data-duration="2.13" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="rapat" data-composition-id="rapat" data-composition-src="compositions/rapat.html" data-start="9.05" data-duration="3.35" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="naik" data-composition-id="naik" data-composition-src="compositions/naik.html" data-start="15.9" data-duration="5.05" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="ruang" data-composition-id="ruang" data-composition-src="compositions/ruang.html" data-start="21.3" data-duration="3.05" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="bantu" data-composition-id="bantu" data-composition-src="compositions/bantu.html" data-start="27.15" data-duration="5.4" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="upaya" data-composition-id="upaya" data-composition-src="compositions/upaya.html" data-start="35.4" data-duration="5.8" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="tanya" data-composition-id="tanya" data-composition-src="compositions/tanya.html" data-start="46.9" data-duration="3.05" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="ppd" data-composition-id="ppd" data-composition-src="compositions/ppd.html" data-start="50.1" data-duration="2.2" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="penting" data-composition-id="penting" data-composition-src="compositions/penting.html" data-start="56.9" data-duration="3.4" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="cara" data-composition-id="cara" data-composition-src="compositions/cara.html" data-start="60.65" data-duration="6.05" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="tamat" data-composition-id="tamat" data-composition-src="compositions/tamat.html" data-start="69.45" data-duration="3.55" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:9"></div>
+<div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="69.8" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:8"></div>
+<audio id="voice" src="assets/voice.wav" data-start="0" data-duration="69.8" data-volume="1" data-track-index="10"></audio>
+<audio id="sfx-0" src="assets/sfx/whoosh-short.mp3" data-start="0.492" data-duration="0.575" data-media-start="0.000" data-volume="0.3" data-track-index="11"></audio>
+<audio id="sfx-1" src="assets/sfx/impact-bass-1.mp3" data-start="0.82" data-duration="2.076" data-media-start="0.040" data-volume="0.55" data-track-index="12"></audio>
+<audio id="sfx-2" src="assets/sfx/whoosh-short.mp3" data-start="4.622" data-duration="0.575" data-media-start="0.000" data-volume="0.22" data-track-index="11"></audio>
+<audio id="sfx-3" src="assets/sfx/pop.mp3" data-start="6.95" data-duration="0.613" data-media-start="0.107" data-volume="0.5" data-track-index="11"></audio>
+<audio id="sfx-4" src="assets/sfx/pop.mp3" data-start="9.12" data-duration="0.613" data-media-start="0.107" data-volume="0.35" data-track-index="11"></audio>
+<audio id="sfx-5" src="assets/sfx/click-soft.mp3" data-start="10.18" data-duration="0.305" data-media-start="0.061" data-volume="0.4" data-track-index="11"></audio>
+<audio id="sfx-6" src="assets/sfx/click-soft.mp3" data-start="10.44" data-duration="0.305" data-media-start="0.061" data-volume="0.35" data-track-index="12"></audio>
+<audio id="sfx-7" src="assets/sfx/click-soft.mp3" data-start="10.7" data-duration="0.305" data-media-start="0.061" data-volume="0.4" data-track-index="11"></audio>
+<audio id="sfx-8" src="assets/sfx/click-soft.mp3" data-start="10.96" data-duration="0.305" data-media-start="0.061" data-volume="0.35" data-track-index="12"></audio>
+<audio id="sfx-9" src="assets/sfx/whoosh.mp3" data-start="15.772" data-duration="0.575" data-media-start="0.000" data-volume="0.2" data-track-index="11"></audio>
+<audio id="sfx-10" src="assets/sfx/sparkle.mp3" data-start="18.9" data-duration="1.787" data-media-start="0.015" data-volume="0.16" data-track-index="11"></audio>
+<audio id="sfx-11" src="assets/sfx/whoosh.mp3" data-start="21.172" data-duration="0.575" data-media-start="0.000" data-volume="0.25" data-track-index="11"></audio>
+<audio id="sfx-12" src="assets/sfx/pop.mp3" data-start="28.54" data-duration="0.613" data-media-start="0.107" data-volume="0.5" data-track-index="11"></audio>
+<audio id="sfx-13" src="assets/sfx/pop.mp3" data-start="29.19" data-duration="0.613" data-media-start="0.107" data-volume="0.42" data-track-index="11"></audio>
+<audio id="sfx-14" src="assets/sfx/pop.mp3" data-start="30.22" data-duration="0.613" data-media-start="0.107" data-volume="0.5" data-track-index="11"></audio>
+<audio id="sfx-15" src="assets/sfx/whoosh-short.mp3" data-start="35.272" data-duration="0.575" data-media-start="0.000" data-volume="0.22" data-track-index="11"></audio>
+<audio id="sfx-16" src="assets/sfx/click-soft.mp3" data-start="37.99" data-duration="0.305" data-media-start="0.061" data-volume="0.45" data-track-index="11"></audio>
+<audio id="sfx-17" src="assets/sfx/click-soft.mp3" data-start="39.44" data-duration="0.305" data-media-start="0.061" data-volume="0.45" data-track-index="11"></audio>
+<audio id="sfx-18" src="assets/sfx/pop.mp3" data-start="47.14" data-duration="0.613" data-media-start="0.107" data-volume="0.42" data-track-index="11"></audio>
+<audio id="sfx-19" src="assets/sfx/pop.mp3" data-start="48.09" data-duration="0.613" data-media-start="0.107" data-volume="0.36" data-track-index="11"></audio>
+<audio id="sfx-20" src="assets/sfx/click-soft.mp3" data-start="50.3" data-duration="0.305" data-media-start="0.061" data-volume="0.4" data-track-index="11"></audio>
+<audio id="sfx-21" src="assets/sfx/click-soft.mp3" data-start="50.64" data-duration="0.305" data-media-start="0.061" data-volume="0.36" data-track-index="11"></audio>
+<audio id="sfx-22" src="assets/sfx/click-soft.mp3" data-start="50.98" data-duration="0.305" data-media-start="0.061" data-volume="0.4" data-track-index="11"></audio>
+<audio id="sfx-23" src="assets/sfx/whoosh-short.mp3" data-start="57.552" data-duration="0.575" data-media-start="0.000" data-volume="0.3" data-track-index="11"></audio>
+<audio id="sfx-24" src="assets/sfx/whoosh.mp3" data-start="58.872" data-duration="0.575" data-media-start="0.000" data-volume="0.3" data-track-index="11"></audio>
+<audio id="sfx-25" src="assets/sfx/whoosh-short.mp3" data-start="60.522" data-duration="0.575" data-media-start="0.000" data-volume="0.2" data-track-index="11"></audio>
+<audio id="sfx-26" src="assets/sfx/pop.mp3" data-start="61.24" data-duration="0.613" data-media-start="0.107" data-volume="0.4" data-track-index="11"></audio>
+<audio id="sfx-27" src="assets/sfx/pop.mp3" data-start="62.99" data-duration="0.613" data-media-start="0.107" data-volume="0.4" data-track-index="11"></audio>
+<audio id="sfx-28" src="assets/sfx/pop.mp3" data-start="65.64" data-duration="0.613" data-media-start="0.107" data-volume="0.4" data-track-index="11"></audio>
+<audio id="sfx-29" src="assets/sfx/whoosh-cinematic.mp3" data-start="69.05" data-duration="2.6" data-media-start="1.808" data-volume="0.3" data-track-index="11"></audio>
+<audio id="sfx-30" src="assets/sfx/impact-bass-2.mp3" data-start="69.97" data-duration="2.579" data-media-start="0.013" data-volume="0.5" data-track-index="12"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#b-ppd-t",{scale:1.12},{scale:1,duration:.5,ease:"expo.out"},0);
+tl.to("#b-ppd-t",{opacity:0,y:-60,duration:.2,ease:"power3.in"},1.7);
+tl.fromTo("#b-depan-t",{opacity:0,x:-260},{opacity:1,x:0,duration:.6,ease:"expo.out"},53.7);
+tl.to("#b-depan-t",{opacity:0,x:260,duration:.28,ease:"power3.in"},55.147);
+tl.set("#cam",{scale:1.0},1.6667);tl.set("#cam",{scale:1.06},4.7333);tl.set("#cam",{scale:1.0},12.5);tl.set("#cam",{scale:1.14},13.5667);tl.set("#cam",{scale:1.0},21.1667);tl.set("#cam",{scale:1.16},26.0);tl.set("#cam",{scale:1.0},32.7);tl.set("#cam",{scale:1.13},35.6667);tl.set("#cam",{scale:1.0},45.3333);tl.set("#cam",{scale:1.15},50.1333);tl.set("#cam",{scale:1.02},53.8667);tl.set("#cam",{scale:1.15},60.3667);tl.set("#cam",{scale:1.04},62.7333);tl.to("#cam",{scale:1.1,duration:.16,ease:"power4.out"},.8);tl.set("#cam",{scale:1.0},1.6667);tl.to("#cam",{scale:1.14,duration:.5,ease:"power2.inOut"},6.6);tl.to("#cam",{scale:1.02,duration:.7,ease:"power2.inOut"},9.6);tl.to("#cam",{scale:1.13,duration:.5,ease:"power2.inOut"},42.2);tl.to("#cam",{scale:1.14,duration:.6,ease:"power2.inOut"},58.6);tl.to("#cam",{scale:1.2,duration:2.6,ease:"power1.in"},66.8);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
