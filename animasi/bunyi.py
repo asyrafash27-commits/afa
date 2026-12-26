@@ -1,11 +1,11 @@
-"""Narasi (MMS-TTS Melayu) + muzik & kesan bunyi disintesis. python bunyi.py DIR_VO OUT.wav"""
+"""Narasi (suara Bunga, Melayu Malaysia) + muzik & kesan bunyi disintesis. python bunyi.py DIR_VO OUT.wav"""
 import sys, numpy as np, scipy.io.wavfile as W
 from scipy.signal import resample_poly, fftconvolve, butter, sosfilt
 SR = 48000; N = SR*50; vo, out = sys.argv[1:3]
-MULA = [.8, 6.7, 11.7, 17.4, 24.1, 30.1, 38.3, 44.4]
+MULA = [.8, 6.8, 11.9, 17.9, 24.1, 30.0, 38.4, 44.5]
 V = np.zeros(N); env = np.zeros(N)
 for i, t in enumerate(MULA):
-    sr, a = W.read(f'{vo}/{i}.wav'); a = resample_poly(a.astype(float), 3, 1); assert sr == 16000
+    sr, a = W.read(f'{vo}/{i}.wav'); g = np.gcd(SR, sr); a = resample_poly(a.astype(float), SR//g, sr//g)
     a = sosfilt(butter(2, 90, 'high', fs=SR, output='sos'), a); a *= .11/np.sqrt((a[abs(a) > .02]**2).mean())
     s = int(t*SR); V[s:s+len(a)] += a; env[s:s+len(a)] = 1
 env = np.convolve(env[::480], np.ones(35)/35, 'same').repeat(480)[:N]
