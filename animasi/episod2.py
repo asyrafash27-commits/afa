@@ -44,7 +44,7 @@ def meja_sek(x, y):
     for a in (-1, 1):
         for b in (-1, 1): cyl(.018, .018, .5, mat('6D7686', .4), e, (a*.26, b*.16, .25), seg=12)
     return e
-meja_sek(-.18, -.05); meja_sek(-1.15, .9); meja_sek(1.05, 1.1)
+MS1 = meja_sek(-.18, -.05); meja_sek(-1.15, .9); meja_sek(1.05, 1.1)
 A.GROUP = 'klinik'
 WK = mat('CDEBF2', .9); box((7, .1, 5), WK, None, (0, 2.0, 2.5), bev=0); box((8, 7, .1), mat('E9EEF2', .35), None, (0, 0, -.05), bev=0); box((7, .06, .5), mat('6CC4C0', .7), None, (0, 1.95, .9), bev=.01)
 box((.52, .05, .16), mat('E8443A', .5, emit=.3), None, (-.62, 1.92, 2.35)); box((.16, .05, .52), mat('E8443A', .5, emit=.3), None, (-.62, 1.905, 2.35))
@@ -151,8 +151,8 @@ def frame(f):
     t = f/FPS; i = max(k for k in range(len(SC2)) if t >= CUT[k]-1e-6); ibu.skirt.hide_render = False; SC2[i](t)
     A.SKY.active_material = mat('1B2A5C', 1, emit=.6) if i == 3 else mat('8FD0FF', 1, emit=1.6)
     if i != 3: A.MOON.hide_render = True
-if __name__ == '__main__':
-    a = sys.argv[1:]; out = a[0]; r = S.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 1080, 1920; r.resolution_percentage = int(a[4]) if len(a) > 4 else 50
+def main(a):
+    out = a[0]; r = S.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 1080, 1920; r.resolution_percentage = int(a[4]) if len(a) > 4 else 50
     cy = S.cycles; cy.samples = int(a[5]) if len(a) > 5 else 8; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; cy.use_denoising = True; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
     cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.sample_clamp_indirect = 3; cy.caustics_reflective = cy.caustics_refractive = False; cy.use_light_tree = False
     for m in bpy.data.materials: m.cycles.emission_sampling = 'NONE'
@@ -163,3 +163,4 @@ if __name__ == '__main__':
         p = f'{out}/{f:04d}.jpg'
         if os.path.exists(p) and os.path.getsize(p) > 0: continue
         t0 = time.time(); frame(f); r.filepath = p; bpy.ops.render.render(write_still=True); print('MASA', f, round(time.time()-t0, 2), flush=True)
+if __name__ == '__main__': main(sys.argv[1:])
