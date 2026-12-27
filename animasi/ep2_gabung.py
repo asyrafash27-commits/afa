@@ -3,7 +3,9 @@ import sys, subprocess
 from ep2_teks import SK
 from PIL import Image, ImageFilter
 argv = sys.argv; fr, au, out = argv[1:4]
-import gabung_tiktok as G
+import os
+D = os.path.dirname(os.path.abspath(__file__)); q = open(D+'/gabung_tiktok.py').read(); G = type(sys)('g'); G.__file__ = D+'/gabung_tiktok.py'
+exec(q[:q.index('lap = ')], G.__dict__)   # guna semula tulis() sahaja
 W, H, F = 1080, 1920, 24
 lap = [(a, b, G.tulis(s, 78, 1370, '#FFFFFF', '#2A1B3D', 9, 23), .12) for a, b, s in SK]
 lap += [(0, 3.2, G.tulis('Bila Adam Mengamuk', 150, 230, '#FFC02E', '#5A2A6B', 14, 12), .25), (0, 3.2, G.tulis('DUNIA ADAM  •  EPISOD 2', 50, 545, '#FFFFFF', '#5A2A6B', 7, 40), .25),
