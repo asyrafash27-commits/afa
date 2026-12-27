@@ -361,17 +361,36 @@ def align(wav, script):
 def subtitles(words, t0, t_end):
     """Kumpulan 2-5 perkataan, putus pada tanda baca; perkataan semasa berwarna kuning."""
     f, groups, cur = font(800, 74 if SEP else 82), [], []
+    units = lambda q: sum(0.55 if c < "\u0100" else 1 for c in q)
+    latin = [CJK and not re.search(r"[\u3000-\u9fff\uff00-\uffef]", w[2]) for w in words]
+    alone, i = set(), 0                                # nama rumi yang panjang dapat kumpulan sendiri
+    while i < len(words):
+        j = i
+        while j < len(words) and latin[j]:
+            j += 1
+        if units("".join(w[2] for w in words[i:j])) > 10:
+            alone |= set(range(i, j))
+        i = max(j, i + 1)
     for i, w in enumerate(words):
         cur.append(w)
+        if i in alone or i + 1 in alone:
+            if not (i in alone and i + 1 in alone):
+                groups.append(cur)
+                cur = []
+            continue
         nxt = SEP.join(x[2] for x in cur + words[i + 1:i + 2])
-        if w[2][-1] in ".,!?。，！？" or (len(nxt) > 26 if SEP else sum(0.55 if c < "\u0100" else 1 for c in nxt) > 10) or i == len(words) - 1:
+        if w[2][-1] in ".,!?。，！？" or (len(nxt) > 26 if SEP else units(nxt) > 10) or i == len(words) - 1:
             groups.append(cur)
             cur = []
     out = []
     for g, group in enumerate(groups):
         end = groups[g + 1][0][0] if g + 1 < len(groups) else group[-1][1] + 0.5
         end = min(end, group[-1][1] + 0.5)
-        lines = wrap([w[2] for w in group], f)
+        for size in range(82 if CJK else 74, 50, -2):
+            f = font(800, size)
+            lines = wrap([w[2] for w in group], f)
+            if max(f.getlength(SEP.join(l).strip()) for l in lines) <= TEXT_W:
+                break
         for i, w in enumerate(group):
             lay = layer(lines, f, SUB_CY, [YELLOW if j == i else WHITE for j in range(len(group))], 6)
             out.append((t0 + w[0], t0 + (group[i + 1][0] if i + 1 < len(group) else end), lay, t0 + group[0][0]))

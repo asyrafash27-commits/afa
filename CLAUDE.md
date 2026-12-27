@@ -65,6 +65,6 @@ Hanya bersihkan bunyi bising; jangan ubah kelajuan atau tiru suara.
 - Fail `skrip/videoNN-zh.json` -> `output/videoNN-zh.mp4`; contoh: `skrip/video01-zh.json`
 - `"bahasa": "zh"`, `"suara_tts": "zh-CN-YunyangNeural"` (suara sedia ada, bukan tiruan suara Cikgu Osman)
 - Tulisan ringkas (简体). Pisahkan perkataan dengan ruang dalam `suara` dan `teks` untuk sorotan; ruang itu tidak dipaparkan
-- Istilah: Cikgu Osman = 奥斯曼老师, Pensyarah Kanan = 高级讲师, Pendidikan Khas = 特殊教育, QIU = QUEST国际大学
+- Istilah: Cikgu Osman = Osman老师, Pensyarah Kanan = 高级讲师, Pendidikan Khas = 特殊教育, QIU = QUEST International University (rumi penuh)
 - Kekalkan dalam rumi: "Brunei", "Brunei Darussalam" dan "Educational Visit to Brunei Darussalam" (jangan guna 文莱).
   Guna `~` untuk ruang dalam satu perkataan rumi, cth. `Brunei~Darussalam`
