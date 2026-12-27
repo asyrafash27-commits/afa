@@ -77,7 +77,7 @@ def f2(t):   # kurang tumpuan
     adam.pose(-.18, .48, -.06, hy=gx*.6, gx=gx, gz=.55, hp=-.16, hr=.06*sin(a), lh=(-.22, -.32, .60), rh=(.20+.06*gx, -.34, .62+.22*max(0, sin(a))), smile=.8, op=.45, brow=.9, t=t, **SEAT)
     for i, e in enumerate(BR):   # barang hilang satu demi satu
         t0 = 12.0+i*.75; k = sm(t0, t0+.7, t); x, y, z = ((-.36, -.12, .57), (.03, -.02, .69), (.24, -.10, .64), (.52, .20, .16))[i]
-        letak(e, (x+(.5 if i % 2 else -.5)*k, y-.15*k, z+.9*k*(1.2-k)), ((pi/2 if i == 0 else 0)+k*3, k*2.5, (.8 if i == 0 else .1)+k*5), max(1-k*k, .001))
+        letak(e, (x+(.5 if i else -.5)*k, y-.15*k, z+.9*k*(1.2-k)), ((pi/2 if i == 0 else 0)+k*3, k*2.5, (.8 if i == 0 else .1)+k*5), max(1-k*k, .001))
     cam((mix(-.15, .1, sm(0, 6.8, u)), mix(-2.75, -2.45, sm(0, 6.8, u)), 1.4), (0, .4, 1.0), 44)
 def f3(t):   # hiperaktif
     kelas('enjin'); u = t-15.8; sembunyi(siti); sembunyi(ali)
