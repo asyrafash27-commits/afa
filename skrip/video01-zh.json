@@ -1,7 +1,7 @@
 {
   "output": "video01-zh.mp4",
-  "tajuk": "一起去文莱！",
-  "kapsyen": "学习之旅，现在出发！ #奥斯曼老师 #特殊教育 #文莱 #QIU #学术考察",
+  "tajuk": "一起去Brunei！",
+  "kapsyen": "学习之旅，现在出发！ #奥斯曼老师 #特殊教育 #Brunei #QIU #学术考察",
   "jeda": {
     "ayat": 1.0,
     "babak": 1.5,
@@ -16,7 +16,7 @@
   "hook": {
     "gambar": "WA0007",
     "atas": "一起去",
-    "besar": "文莱!",
+    "besar": "BRUNEI!",
     "sehingga_perkataan": 4,
     "imbasan": [
       "1028-095547",
@@ -31,8 +31,8 @@
       0.372
     ],
     "baris": [
-      "文莱达鲁萨兰国",
-      "教育考察之旅"
+      "Educational Visit to",
+      "Brunei Darussalam"
     ],
     "tarikh": "2026年10月27–31日"
   },
@@ -41,8 +41,8 @@
       "gambar": [
         "WA0084"
       ],
-      "teks": "文莱达鲁萨兰国 教育考察之旅",
-      "suara": "大家好！ 我是 奥斯曼 老师。 跟我 一起 去 文莱 达鲁萨兰国 吧！"
+      "teks": "Educational~Visit~to Brunei~Darussalam",
+      "suara": "大家好！ 我是 奥斯曼 老师。 跟我 一起 去 Brunei~Darussalam！"
     },
     {
       "gambar": [
@@ -50,7 +50,7 @@
         "WA0007"
       ],
       "teks": "2026 年 10 月 27–31 日",
-      "suara": "我是 QUEST 国际大学 特殊教育 高级讲师。 2026年 10月 27日 至 31日， 我们 前往 文莱 进行 学术考察。"
+      "suara": "我是 QUEST 国际大学 特殊教育 高级讲师。 2026年 10月 27日 至 31日， 我们 前往 Brunei 进行 学术考察。"
     },
     {
       "gambar": [

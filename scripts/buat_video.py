@@ -33,6 +33,11 @@ def set_lang(spec):
     VOICE = spec.get("suara_tts", VOICE)
 
 
+def tokens(text):
+    """Pecah ikut ruang; "~" ialah ruang yang kekal dalam satu perkataan (cth. Brunei~Darussalam)."""
+    return [w.replace("~", " ") for w in text.split()]
+
+
 clamp = lambda x: max(0.0, min(1.0, x))
 ease = lambda x: 1 - (1 - clamp(x)) ** 3                       # laju kemudian perlahan
 back = lambda x: 1 + 2.7 * (clamp(x) - 1) ** 3 + 1.7 * (clamp(x) - 1) ** 2   # terlajak sedikit
@@ -134,13 +139,13 @@ class Hook:
         self.a, self.punch = a.astype(np.uint8), 1e9
         far = cv2.GaussianBlur(photo.im, (0, 0), 7).astype(np.float32)
         self.far = (far * np.array([0.52, 0.56, 0.66])).astype(np.uint8)     # latar gelap dan kabur
-        f = font(400, 100, "league-gothic")
-        f = font(400, int(100 * 1010 / f.getlength(big)), "league-gothic")
+        f = font(400, 100, "league-gothic", big)
+        f = font(400, int(100 * 1010 / f.getlength(big)), "league-gothic", big)
         txt = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(txt)
         d.text((W / 2, 800), big, font=f, fill=(*YELLOW, 255), anchor="ms", stroke_width=4, stroke_fill=(30, 10, 20))
         top = 800 - f.getbbox(big, anchor="ls")[1] * -1
-        g = font(400, 150, "league-gothic")
+        g = font(400, 150, "league-gothic", small)
         tag = Image.new("RGBA", (round(g.getlength(small)) + 90, 180))
         ImageDraw.Draw(tag).rectangle((0, 0, *tag.size), fill=(*RED, 255))
         ImageDraw.Draw(tag).text((tag.width / 2, 92), small, font=g, fill=WHITE, anchor="mm")
@@ -165,8 +170,9 @@ class Hook:
 
 
 # ---------- teks ----------
-def font(weight, size, family="poppins"):
-    if CJK:
+def font(weight, size, family="poppins", text=None):
+    """text: jika diberi dan semuanya rumi, guna fon asal walaupun dalam mod Cina."""
+    if CJK and (text is None or re.search(r"[\u3000-\u9fff\uff00-\uffef]", text)):
         noto = CACHE / "notosc.ttf"
         if not noto.exists():
             urllib.request.urlretrieve(
@@ -227,12 +233,12 @@ def wrap(words, fnt):
 def title(text):
     # utamakan satu baris; jika terlalu kecil baru dua baris
     for size, one in [(s, True) for s in range(104, 62 if SEP else 82, -2)] + [(s, False) for s in range(104, 50, -2)]:
-        f = font(800, size)
-        lines = [text.split()] if one else wrap(text.split(), f)
+        f = font(800, size, text=text)
+        lines = [tokens(text)] if one else wrap(tokens(text), f)
         if max(f.getlength(SEP.join(l)) for l in lines) <= TEXT_W:
             break
     n = sum(map(len, lines))
-    gold = [i >= n - len(lines[-1]) if len(lines) > 1 else any(c.isdigit() for c in w) for i, w in enumerate(text.split())]
+    gold = [i >= n - len(lines[-1]) if len(lines) > 1 else any(c.isdigit() for c in w) for i, w in enumerate(tokens(text))]
     bar_y = round(TITLE_CY + size * 1.22 * len(lines) / 2 + 12)
     bar_w = max(f.getlength(SEP.join(l)) for l in lines) * 0.5
     return layer(lines, f, TITLE_CY, [YELLOW if g else WHITE for g in gold], 5), bar_y, bar_w
@@ -271,7 +277,7 @@ class Dust:
 # ---------- suara ----------
 async def tts(text, rate, path):
     audio, marks = b"", []
-    async for x in edge_tts.Communicate(SEP.join(text.split()), VOICE, rate=rate, boundary="WordBoundary",
+    async for x in edge_tts.Communicate(SEP.join(tokens(text)), VOICE, rate=rate, boundary="WordBoundary",
                                         proxy=os.environ.get("HTTPS_PROXY")).stream():
         if x["type"] == "audio":
             audio += x["data"]
@@ -282,7 +288,7 @@ async def tts(text, rate, path):
         clean = lambda q: re.sub(r"\W", "", q)
         chars = [(a + (b - a) * i / len(clean(m)), a + (b - a) * (i + 1) / len(clean(m)), c)
                  for a, b, m in marks for i, c in enumerate(clean(m))]
-        script, out, i = text.split(), [], 0
+        script, out, i = tokens(text), [], 0
         assert "".join(c[2] for c in chars) == clean(text), (marks, text)
         for w in script:
             k = len(clean(w))
@@ -358,7 +364,7 @@ def subtitles(words, t0, t_end):
     for i, w in enumerate(words):
         cur.append(w)
         nxt = SEP.join(x[2] for x in cur + words[i + 1:i + 2])
-        if w[2][-1] in ".,!?。，！？" or len(nxt) > (26 if SEP else 10) or i == len(words) - 1:
+        if w[2][-1] in ".,!?。，！？" or (len(nxt) > 26 if SEP else sum(0.55 if c < "\u0100" else 1 for c in nxt) > 10) or i == len(words) - 1:
             groups.append(cur)
             cur = []
     out = []

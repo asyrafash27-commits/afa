@@ -24,12 +24,12 @@ ImageDraw.Draw(glow).ellipse((90, 420, 990, 1500), fill=(255, 214, 130, 80))
 card.alpha_composite(glow.filter(ImageFilter.GaussianBlur(140)))
 
 d = ImageDraw.Draw(card)
-f = font(400, 100, "league-gothic")
-f = font(400, int(100 * 1000 / f.getlength(hook["besar"])), "league-gothic")
+f = font(400, 100, "league-gothic", hook["besar"])
+f = font(400, int(100 * 1000 / f.getlength(hook["besar"])), "league-gothic", hook["besar"])
 base = 850
 d.text((W / 2, base), hook["besar"], font=f, fill=YELLOW, anchor="ms", stroke_width=6, stroke_fill=(30, 10, 20))
 top = base + f.getbbox(hook["besar"], anchor="ls")[1]
-g = font(400, 165, "league-gothic")
+g = font(400, 165, "league-gothic", hook["atas"])
 tag = Image.new("RGBA", (round(g.getlength(hook["atas"])) + 90, 180), (*RED, 255))
 ImageDraw.Draw(tag).text((tag.width / 2, 92), hook["atas"], font=g, fill=WHITE, anchor="mm")
 tag = tag.rotate(3, expand=True, resample=Image.BICUBIC)
@@ -49,7 +49,7 @@ card.paste((16, 12, 17, 255), (0, 0), fade.resize((W, H)))
 d = ImageDraw.Draw(card)
 y = 1355
 for n, line in enumerate(th["baris"]):
-    f = font(800, 84)
+    f = font(800, 84, text=line)
     d.text((W / 2, y), line, font=f, fill=WHITE if n == 0 else YELLOW, anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
     y += 98
 f = font(800, 56)
