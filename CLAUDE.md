@@ -59,3 +59,10 @@ Hanya bersihkan bunyi bising; jangan ubah kelajuan atau tiru suara.
 - Teks hook dan butang mesti datang daripada tajuk atau skrip
 - Perlu juga `pip install onnxruntime` untuk hook
 - Thumbnail: `python3 scripts/thumbnail.py skrip/videoNN.json` (medan `thumbnail`). Beri caption bersama tepat 5 hashtag dalam blok kod.
+
+## Versi Mandarin (untuk pelajar dari China)
+
+- Fail `skrip/videoNN-zh.json` -> `output/videoNN-zh.mp4`; contoh: `skrip/video01-zh.json`
+- `"bahasa": "zh"`, `"suara_tts": "zh-CN-YunyangNeural"` (suara sedia ada, bukan tiruan suara Cikgu Osman)
+- Tulisan ringkas (简体). Pisahkan perkataan dengan ruang dalam `suara` dan `teks` untuk sorotan; ruang itu tidak dipaparkan
+- Istilah: Cikgu Osman = 奥斯曼老师, Pensyarah Kanan = 高级讲师, Pendidikan Khas = 特殊教育, QIU = QUEST国际大学

@@ -22,6 +22,17 @@ TEXT_W = 860
 YELLOW, WHITE, RED = (255, 214, 10), (255, 255, 255), (224, 48, 92)
 SFX = ROOT / ".claude/skills/abah/assets/sfx"
 ONSET = json.loads((ROOT / ".claude/skills/abah/scripts/sfx_onset.json").read_text())
+SEP, CJK = " ", False                              # pemisah perkataan pada skrin; Cina tidak guna ruang
+
+
+def set_lang(spec):
+    """"bahasa": "zh" -> fon dan susunan Cina. Dalam JSON, perkataan Cina dipisah ruang untuk sorotan sahaja."""
+    global SEP, CJK, VOICE
+    CJK = spec.get("bahasa") == "zh"
+    SEP = "" if CJK else " "
+    VOICE = spec.get("suara_tts", VOICE)
+
+
 clamp = lambda x: max(0.0, min(1.0, x))
 ease = lambda x: 1 - (1 - clamp(x)) ** 3                       # laju kemudian perlahan
 back = lambda x: 1 + 2.7 * (clamp(x) - 1) ** 3 + 1.7 * (clamp(x) - 1) ** 2   # terlajak sedikit
@@ -155,6 +166,14 @@ class Hook:
 
 # ---------- teks ----------
 def font(weight, size, family="poppins"):
+    if CJK:
+        noto = CACHE / "notosc.ttf"
+        if not noto.exists():
+            urllib.request.urlretrieve(
+                "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf", noto)
+        f = ImageFont.truetype(str(noto), size)
+        f.set_variation_by_axes([900 if family != "poppins" else 800])
+        return f
     ttf = CACHE / f"{family}-{weight}.ttf"
     if not ttf.exists():
         f = TTFont(ROOT / f"ppd-video/assets/fonts/{family}-latin-{weight}-normal.woff2")
@@ -169,9 +188,9 @@ def layer(lines, fnt, cy, colours, stroke):
     y0 = round(cy - lh * len(lines) / 2) - 30
     size = (W, lh * len(lines) + 60)
     txt, sh = Image.new("RGBA", size), Image.new("RGBA", size)
-    d, ds, n, sp = ImageDraw.Draw(txt), ImageDraw.Draw(sh), 0, fnt.getlength(" ")
+    d, ds, n, sp = ImageDraw.Draw(txt), ImageDraw.Draw(sh), 0, (fnt.getlength(SEP) if SEP else 0)
     for r, words in enumerate(lines):
-        x = (W - fnt.getlength(" ".join(words))) / 2
+        x = (W - fnt.getlength(SEP.join(words))) / 2
         y = 30 + lh * r + lh / 2
         for w in words:
             ds.text((x, y + 6), w, font=fnt, fill=(0, 0, 0, 200), anchor="lm", stroke_width=stroke + 3, stroke_fill=(0, 0, 0, 200))
@@ -198,24 +217,24 @@ def paste(frame, lay, opacity, scale=1.0):
 
 def wrap(words, fnt):
     """Bahagi kepada bilangan baris paling sedikit, dengan lebar seimbang."""
-    if fnt.getlength(" ".join(words)) <= TEXT_W:
+    if fnt.getlength(SEP.join(words)) <= TEXT_W:
         return [words]
-    cuts = [(max(fnt.getlength(" ".join(words[:i])), fnt.getlength(" ".join(words[i:]))), i) for i in range(1, len(words))]
+    cuts = [(max(fnt.getlength(SEP.join(words[:i])), fnt.getlength(SEP.join(words[i:]))), i) for i in range(1, len(words))]
     i = min(cuts)[1]
     return [words[:i], words[i:]]
 
 
 def title(text):
     # utamakan satu baris; jika terlalu kecil baru dua baris
-    for size, one in [(s, True) for s in range(104, 62, -2)] + [(s, False) for s in range(104, 50, -2)]:
+    for size, one in [(s, True) for s in range(104, 62 if SEP else 82, -2)] + [(s, False) for s in range(104, 50, -2)]:
         f = font(800, size)
         lines = [text.split()] if one else wrap(text.split(), f)
-        if max(f.getlength(" ".join(l)) for l in lines) <= TEXT_W:
+        if max(f.getlength(SEP.join(l)) for l in lines) <= TEXT_W:
             break
     n = sum(map(len, lines))
     gold = [i >= n - len(lines[-1]) if len(lines) > 1 else any(c.isdigit() for c in w) for i, w in enumerate(text.split())]
     bar_y = round(TITLE_CY + size * 1.22 * len(lines) / 2 + 12)
-    bar_w = max(f.getlength(" ".join(l)) for l in lines) * 0.5
+    bar_w = max(f.getlength(SEP.join(l)) for l in lines) * 0.5
     return layer(lines, f, TITLE_CY, [YELLOW if g else WHITE for g in gold], 5), bar_y, bar_w
 
 
@@ -252,13 +271,24 @@ class Dust:
 # ---------- suara ----------
 async def tts(text, rate, path):
     audio, marks = b"", []
-    async for x in edge_tts.Communicate(text, VOICE, rate=rate, boundary="WordBoundary",
+    async for x in edge_tts.Communicate(SEP.join(text.split()), VOICE, rate=rate, boundary="WordBoundary",
                                         proxy=os.environ.get("HTTPS_PROXY")).stream():
         if x["type"] == "audio":
             audio += x["data"]
         else:
             marks.append((x["offset"] / 1e7, (x["offset"] + x["duration"]) / 1e7, x["text"]))
     path.write_bytes(audio)
+    if CJK:                                            # padan ikut aksara
+        clean = lambda q: re.sub(r"\W", "", q)
+        chars = [(a + (b - a) * i / len(clean(m)), a + (b - a) * (i + 1) / len(clean(m)), c)
+                 for a, b, m in marks for i, c in enumerate(clean(m))]
+        script, out, i = text.split(), [], 0
+        assert "".join(c[2] for c in chars) == clean(text), (marks, text)
+        for w in script:
+            k = len(clean(w))
+            out.append((chars[i][0], chars[i + k - 1][1], w))
+            i += k
+        return out
     # satu tanda boleh meliputi beberapa perkataan ("31 Oktober 2026"): bahagi ikut panjang sebutan
     times = []
     for a, b, t in marks:
@@ -324,11 +354,11 @@ def align(wav, script):
 
 def subtitles(words, t0, t_end):
     """Kumpulan 2-5 perkataan, putus pada tanda baca; perkataan semasa berwarna kuning."""
-    f, groups, cur = font(800, 74), [], []
+    f, groups, cur = font(800, 74 if SEP else 82), [], []
     for i, w in enumerate(words):
         cur.append(w)
-        nxt = " ".join(x[2] for x in cur + words[i + 1:i + 2])
-        if w[2][-1] in ".,!?" or len(nxt) > 26 or i == len(words) - 1:
+        nxt = SEP.join(x[2] for x in cur + words[i + 1:i + 2])
+        if w[2][-1] in ".,!?。，！？" or len(nxt) > (26 if SEP else 10) or i == len(words) - 1:
             groups.append(cur)
             cur = []
     out = []
@@ -345,6 +375,7 @@ def subtitles(words, t0, t_end):
 # ---------- bina ----------
 def main():
     spec = json.loads(Path(sys.argv[1]).read_text())
+    set_lang(spec)
     stem, rate = Path(spec["output"]).stem, spec.get("kelajuan", "+0%")
     hook = spec.get("hook")
     photos = fetch(list(dict.fromkeys([c for b in spec["babak"] for c in b["gambar"]] + ([hook["gambar"]] if hook else []))))
@@ -367,12 +398,20 @@ def main():
         else:
             mp3 = CACHE / f"{stem}-{n + 1}.mp3"
             words = asyncio.run(tts(b["suara"], rate, mp3))
-            clips.append((mp3, t + lead, 0, words[-1][1] + 0.3))
+            shift, begin, moved = 0.0, 0.0, []         # tambah jeda antara ayat jika "jeda.ayat" diberi
+            for i, (x, y, w) in enumerate(words):
+                moved.append((x + shift, y + shift, w))
+                end = i == len(words) - 1
+                if end or w[-1] in ".!?。！？":
+                    stop = y + 0.3 if end else (y + words[i + 1][0]) / 2
+                    clips.append((mp3, t + lead + begin + shift, begin, stop - begin))
+                    begin, shift = stop, shift + gap.get("ayat", 0)
+            words = moved
         last = n == len(spec["babak"]) - 1
         dur = lead + words[-1][1] + (hold if last else tail)
         # tukar gambar pada permulaan ayat (atau perkataan) yang paling hampir dengan bahagian sama rata
         k, cuts = len(b["gambar"]), [t]
-        starts = [words[i][0] for i in range(1, len(words)) if words[i - 1][2][-1] in ".!?"]
+        starts = [words[i][0] for i in range(1, len(words)) if words[i - 1][2][-1] in ".!?。！？"]
         for j in range(1, k):
             pool = starts if len(starts) >= k - 1 else [w[0] for w in words[1:]]
             cuts.append(t + lead - 0.2 + min(pool, key=lambda s: abs(s - dur * j / k)))
@@ -441,7 +480,7 @@ def main():
             flt += (f";[{k + i}:a]atrim=start={cut:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
                     f"volume={vol * spec['sfx']:.3f},adelay={round(max(0, at - on) * 1000)}:all=1[x{i}]")
             mix += f"[x{i}]"
-    flt += f";{mix}amix={mix.count('[')}:normalize=0,alimiter=limit=0.84:level=0,aresample=48000[a]"
+    flt += f";{mix}amix={mix.count('[')}:normalize=0,volume={spec.get('kuat', 0)}dB,alimiter=limit=0.84:level=0,aresample=48000[a]"
     cmd += ["-filter_complex", flt, "-map", "0:v", "-map", "[a]", "-t", f"{total:.3f}",
             "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709",
             "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "fast", "-crf", "20",

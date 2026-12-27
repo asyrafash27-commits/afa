@@ -3,9 +3,10 @@ Semua teks dalam y 240-1680 supaya selamat pada grid profil 3:4."""
 import json, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
-from buat_video import H, RED, ROOT, W, WHITE, YELLOW, cutout, fetch, font
+from buat_video import H, RED, ROOT, W, WHITE, YELLOW, cutout, fetch, font, set_lang
 
 spec = json.loads(Path(sys.argv[1]).read_text())
+set_lang(spec)
 hook, th = spec["hook"], spec["thumbnail"]
 code = hook["gambar"]
 im = fetch([code])[code]
