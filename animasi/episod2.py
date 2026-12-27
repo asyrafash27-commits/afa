@@ -153,7 +153,7 @@ def frame(f):
     if i != 3: A.MOON.hide_render = True
 def main(a):
     out = a[0]; r = S.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 1080, 1920; r.resolution_percentage = int(a[4]) if len(a) > 4 else 50
-    cy = S.cycles; cy.samples = int(a[5]) if len(a) > 5 else 8; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; cy.use_denoising = True; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
+    cy = S.cycles; cy.samples = int(a[5]) if len(a) > 5 else 8; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; cy.use_denoising = True; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'FAST'; cy.denoising_quality = 'BALANCED'
     cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.sample_clamp_indirect = 3; cy.caustics_reflective = cy.caustics_refractive = False; cy.use_light_tree = False
     for m in bpy.data.materials: m.cycles.emission_sampling = 'NONE'
     r.use_persistent_data = True
