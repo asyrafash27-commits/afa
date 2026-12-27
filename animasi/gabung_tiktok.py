@@ -10,7 +10,7 @@ PAN = [.5, .5, .42, .5, .42, .5, .42, .42, .5]   # 0 = kiri, 1 = kanan
 def seimbang(s, lebar):
     L = textwrap.wrap(s, lebar); n = len(L)
     for w in range(8, lebar):
-        q = textwrap.wrap(s, w)
+        q = textwrap.wrap(s, w, break_long_words=False)
         if len(q) == n: return q
     return L
 LATAR = Image.new('RGB', (1, 2)); LATAR.putpixel((0, 0), (96, 58, 170)); LATAR.putpixel((0, 1), (30, 16, 70)); LATAR = LATAR.resize((W, H), Image.BICUBIC)
