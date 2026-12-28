@@ -26,7 +26,7 @@ card.alpha_composite(glow.filter(ImageFilter.GaussianBlur(140)))
 d = ImageDraw.Draw(card)
 f = font(400, 100, "league-gothic", hook["besar"])
 f = font(400, int(100 * 1000 / f.getlength(hook["besar"])), "league-gothic", hook["besar"])
-base = 850
+base = th.get("garis_bawah", 850)
 d.text((W / 2, base), hook["besar"], font=f, fill=YELLOW, anchor="ms", stroke_width=6, stroke_fill=(30, 10, 20))
 top = base + f.getbbox(hook["besar"], anchor="ls")[1]
 g = font(400, 165, "league-gothic", hook["atas"])

@@ -74,13 +74,14 @@ def fetch(codes):
 
 class Photo:
     """Melintang: gambar penuh (tanpa potong) atas latar kabur. Menegak: penuhi skrin."""
-    def __init__(self, im, focus_x):
-        self.wide = im.width / im.height > 0.8
+    def __init__(self, im, focus_x, card=False):
+        self.wide = card or im.width / im.height > 0.8    # card: gambar menegak pun dibingkai penuh
         self.focus_x = focus_x
         if self.wide:
             bg = ImageOps.fit(im, (W // 4, H // 4)).filter(ImageFilter.GaussianBlur(14))
             self.bg = (np.asarray(bg.resize((W, H), Image.BICUBIC)) * 0.5).astype(np.uint8)
-            im = im.resize((1060, round(1060 * im.height / im.width)), Image.LANCZOS)
+            k = min(1060 / im.width, 880 / im.height)
+            im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
             im = ImageOps.expand(im, 5, WHITE)
         else:
             k = max(W / im.width, H / im.height)
@@ -131,7 +132,7 @@ def cutout(im, code):
 
 class Hook:
     """Tulisan gergasi di belakang kepala; sudah kelihatan pada bingkai pertama."""
-    def __init__(self, photo, alpha, small, big):
+    def __init__(self, photo, alpha, small, big, base=800):
         self.ph = photo
         h, w = photo.im.shape[:2]
         a = np.asarray(alpha.resize((w, h), Image.LANCZOS))
@@ -143,8 +144,8 @@ class Hook:
         f = font(400, int(100 * 1010 / f.getlength(big)), "league-gothic", big)
         txt = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(txt)
-        d.text((W / 2, 800), big, font=f, fill=(*YELLOW, 255), anchor="ms", stroke_width=4, stroke_fill=(30, 10, 20))
-        top = 800 - f.getbbox(big, anchor="ls")[1] * -1
+        d.text((W / 2, base), big, font=f, fill=(*YELLOW, 255), anchor="ms", stroke_width=4, stroke_fill=(30, 10, 20))
+        top = base - f.getbbox(big, anchor="ls")[1] * -1
         g = font(400, 150, "league-gothic", small)
         tag = Image.new("RGBA", (round(g.getlength(small)) + 90, 180))
         ImageDraw.Draw(tag).rectangle((0, 0, *tag.size), fill=(*RED, 255))
@@ -275,16 +276,20 @@ class Dust:
 
 
 # ---------- suara ----------
-async def tts(text, rate, path):
+async def tts(text, rate, path, say={}):
+    """say: sebutan khas, cth. {"SHBIE": "S.H.B.I.E"}; huruf mesti sama, sarikata tidak berubah."""
+    spoken = SEP.join(tokens(text))
+    for a, b in say.items():
+        spoken = spoken.replace(a, b)
     audio, marks = b"", []
-    async for x in edge_tts.Communicate(SEP.join(tokens(text)), VOICE, rate=rate, boundary="WordBoundary",
+    async for x in edge_tts.Communicate(spoken, VOICE, rate=rate, boundary="WordBoundary",
                                         proxy=os.environ.get("HTTPS_PROXY")).stream():
         if x["type"] == "audio":
             audio += x["data"]
         else:
             marks.append((x["offset"] / 1e7, (x["offset"] + x["duration"]) / 1e7, x["text"]))
     path.write_bytes(audio)
-    if CJK:                                            # padan ikut aksara
+    if CJK or say:                                     # padan ikut aksara
         clean = lambda q: re.sub(r"\W", "", q)
         chars = [(a + (b - a) * i / len(clean(m)), a + (b - a) * (i + 1) / len(clean(m)), c)
                  for a, b, m in marks for i, c in enumerate(clean(m))]
@@ -422,7 +427,7 @@ def main():
                 pos += z - a + gap.get("ayat", 0.4)
         else:
             mp3 = CACHE / f"{stem}-{n + 1}.mp3"
-            words = asyncio.run(tts(b["suara"], rate, mp3))
+            words = asyncio.run(tts(b["suara"], rate, mp3, spec.get("sebutan", {})))
             shift, begin, moved = 0.0, 0.0, []         # tambah jeda antara ayat jika "jeda.ayat" diberi
             for i, (x, y, w) in enumerate(words):
                 moved.append((x + shift, y + shift, w))
@@ -446,15 +451,15 @@ def main():
             end = t + lead + words[wi][0] - 0.15
             code, quick = hook["gambar"], hook.get("imbasan", [])
             q0 = end - 0.22 * len(quick)
-            shots.append((0, q0, Hook(Photo(photos[code], focus(code)), cutout(photos[code], code), hook["atas"], hook["besar"])))
+            shots.append((0, q0, Hook(Photo(photos[code], focus(code)), cutout(photos[code], code), hook["atas"], hook["besar"], hook.get("garis_bawah", 800))))
             shots[0][2].punch = lead + words[1][0]
-            sfx += [("whoosh-short", lead + words[1][0], 0.3), ("impact-bass-1", 0.06, 0.55), ("whoosh", q0, 0.35)]
+            sfx += [("whoosh-short", lead + words[1][0], 0.3), ("impact-bass-1", 0.06, 0.55)] + ([("whoosh", q0, 0.35)] if quick else [])
             for q, c in enumerate(quick):
                 shots.append((q0 + 0.22 * q, q0 + 0.22 * (q + 1), Photo(photos[c], focus(c))))
                 sfx.append(("click-soft", q0 + 0.22 * q, 0.5))
             cuts[0] = t_title = end
         for q, (c, a, z) in enumerate(zip(b["gambar"], cuts, cuts[1:] + [t + dur])):
-            shots.append((a, z, Photo(photos[c], focus(c))))
+            shots.append((a, z, Photo(photos[c], focus(c), c in spec.get("kad", []))))
             if a > 0:
                 sfx.append(("whoosh" if q == 0 else "whoosh-short", a, 0.4))
                 flash += [a] if q == 0 else []

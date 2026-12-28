@@ -68,3 +68,9 @@ Hanya bersihkan bunyi bising; jangan ubah kelajuan atau tiru suara.
 - Istilah: Cikgu Osman = Osman老师, Pensyarah Kanan = 高级讲师, Pendidikan Khas = 特殊教育, QIU = QUEST International University (rumi penuh)
 - Kekalkan dalam rumi: "Brunei", "Brunei Darussalam" dan "Educational Visit to Brunei Darussalam" (jangan guna 文莱).
   Guna `~` untuk ruang dalam satu perkataan rumi, cth. `Brunei~Darussalam`
+
+## Pilihan JSON tambahan (mula digunakan untuk video02)
+
+- `sebutan`: ejaan khas untuk suara sahaja, cth. `{"SHBIE": "S.H.B.I.E"}`; sarikata tidak berubah
+- `kad`: gambar menegak yang perlu dibingkai penuh (elak tajuk menutup kepala)
+- `garis_bawah` dalam `hook` dan `thumbnail`: naikkan tulisan gergasi jika kepala menutup huruf

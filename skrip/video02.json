@@ -1,0 +1,73 @@
+{
+  "output": "video02.mp4",
+  "tajuk": "Selamat datang ke SHBIE",
+  "kapsyen": "Pagi di Universiti Brunei Darussalam. #UBD #SHBIE #PendidikanKhas #CikguOsman #Brunei",
+  "kelajuan": "-17%",
+  "sebutan": {
+    "SHBIE": "S.H.B.I.E"
+  },
+  "jeda": {
+    "ayat": 1.1,
+    "babak": 1.7,
+    "akhir": 3.6
+  },
+  "fokus_x": {
+    "WA0007": 0.42
+  },
+  "kad": [
+    "1030-081511"
+  ],
+  "muzik": -27,
+  "sfx": 0.8,
+  "kuat": 1.5,
+  "hook": {
+    "gambar": "WA0007",
+    "atas": "DI MANA GURU",
+    "besar": "DILAHIRKAN?",
+    "sehingga_perkataan": 4,
+    "garis_bawah": 745
+  },
+  "thumbnail": {
+    "skala": 0.72,
+    "kepala": [
+      0.383,
+      0.372
+    ],
+    "baris": [
+      "Selamat datang",
+      "ke SHBIE"
+    ],
+    "tarikh": "Universiti Brunei Darussalam",
+    "garis_bawah": 785
+  },
+  "babak": [
+    {
+      "gambar": [
+        "1028-070623"
+      ],
+      "teks": "Di mana guru dilahirkan?",
+      "suara": "Tahukah anda di mana ramai pendidik Brunei diasah ilmunya?"
+    },
+    {
+      "gambar": [
+        "1028-133652"
+      ],
+      "teks": "Sultan Hassanal Bolkiah Institute of Education",
+      "suara": "Inilah SHBIE, Institut Pendidikan Sultan Hassanal Bolkiah di Universiti Brunei Darussalam."
+    },
+    {
+      "gambar": [
+        "WA0007"
+      ],
+      "teks": "Pagi yang indah di UBD",
+      "suara": "Suasana kampusnya tenang. Bunga ungu gugur menghiasi halaman, seolah-olah mengalu-alukan kedatangan kami."
+    },
+    {
+      "gambar": [
+        "1030-081511"
+      ],
+      "teks": "Ilmu tiada sempadan",
+      "suara": "Di sini kami berbincang, bertukar pandangan dan membina hubungan akademik. Sungguh, ilmu tiada sempadan."
+    }
+  ]
+}
