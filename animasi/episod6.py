@@ -34,7 +34,7 @@ box((.05, .012, .012), GL, B6[2], (.06, -.09, -.055), (0, .4, 0), bev=.003)
 A.GROUP = 'kadibu'
 KD = empty('kd'); box((.36, .012, .40), mat('FFF3D6', .8), KD, bev=.005); poly(HEART, .05, mat('E8443A', .5), KD, (0, -.012, .095), scale=.075, bev=.05); text('IBU', .115, mat('5B3FA0', .6), KD, (0, -.012, -.035), ext=.001); text('HEBAT', .098, mat('C8461E', .6), KD, (0, -.012, -.13), ext=.001)
 A.show.last = None
-CUT = [0, 5.4, 12.6, 18.4, 21.6, 27.4, 32.2, 38.6, 50]
+CUT = [0, 5.4, 12.6, 18.0, 21.0, 26.4, 30.6, 37.6, 50]
 DD = lambda c, x: dict(x=x, y=1.42, hip=-c.hip+.60, lf=(-.12, -.43, .055), rf=(.12, -.43, .055), knee=(0, -.6, 1), legL=1.25)
 def hilang(*w): [c.pose(x=0, y=0, z=-60) for c in w]
 def malam(k=1): world('7C8CD0', .40*k); setl(KEY, 105*k, 'FFD9A8', (-2.2, -2.6, 3.2), (.3, 1.2, .9)); setl(FILL, 45*k, '8FA8FF', (3.2, -3, 2.4)); setl(RIM, 35, '9FB4FF', (2.4, 2.2, 3)); setl(LAMP, 55); setl(SL, 0)
@@ -94,7 +94,7 @@ def j6(t):   # 2 kumpulan sokongan
     kak.pose(.38, .14, 0, yaw=-.60, hy=-.05, hp=.08+.05*sin(u*4)*(1-k_), hr=-.06, lhw=(mix(.18, .04, k_), mix(-.12, -.06, k_), mix(.55, .62, k_)), rh=(.14, -.28, .56), smile=.9, op=.45*max(0, sin(u*9))*k_, brow=.7, ang=-.3, t=t, **KNEEL(kak)); kak.skirt.hide_render = False
     ayah.pose(-.40, .95, 0, yaw=.25, hy=.15, hp=.06, lh=(-.10, -.26, 1.0), rh=(.10, -.26, 1.0), smile=.8, brow=.6, t=t)
     cikgu.pose(.42, 1.0, 0, yaw=-.25, hy=-.15, hp=.06+.04*sin(u*5), lh=(-.18, -.28, 1.08+.04*sin(u*4)), rh=(.12, -.26, 1.0), smile=.9, brow=.7, t=t)
-    for i, o in enumerate(HT): a = (u*.45+i*.2) % 1; letak(o, (-.15+.32*a*cos(i*2.5)+.12*i-.15, .5, 1.40+.55*a), (0, 0, .4*sin(a*6)), .075*sin(pi*a)+1e-4)
+    for i, o in enumerate(HT): a = (u*.45+i*.2) % 1; letak(o, (.02+.14*cos(i*2.5), 1.45, 1.25+.95*a), (0, 0, .4*sin(a*6)), .075*sin(pi*a)+1e-4)
     cam((mix(-.12, .12, sm(0, 5, u)), mix(-3.4, -3.1, sm(0, 5, u)), 1.45), (0, .4, 1.06), 44)
 def j7(t):   # 3 minta tolong
     show(*RUANG, 'sofa', 'telefon'); pagi(); hilang(adam); u = t-CUT[6]; n = sm(.3, 1.0, u)
