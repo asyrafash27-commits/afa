@@ -47,7 +47,7 @@ for i in range(12): ball(.035, PT, KE, (.29*cos(i*pi/6), .29*sin(i*pi/6), .52), 
 API = []
 for i in range(6):
     x, y = .12*cos(i*pi/3), .12*sin(i*pi/3); cyl(.013, .013, .12, mat(('E8443A', '4DB6E8', 'FFB51F')[i % 3], .5), KE, (x, y, .92), seg=10); API.append(ball(.022, mat('FFB040', 1, emit=6), KE, (x, y, 1.01), scale=(1, 1, 1.6), seg=12))
-DB = empty('12', None, (.0, .9, 1.85)); text('12', .62, mat('E8891E', .45, emit=.2), DB, ext=.07); text('SEBELUM UMUR', .15, mat('9A5410', .5), DB, (0, 0, .36), ext=.02)
+DB = empty('12', None, (.0, .9, 1.85)); text('12', .62, mat('E8891E', .45, emit=.2), DB, ext=.07); text('SEBELUM UMUR', .125, mat('9A5410', .5), DB, (0, 0, .36), ext=.02)
 A.GROUP = 'dua'
 RMH = empty('rmh', None, (-.62, 1.0, 0)); box((.72, .55, .62), mat('FFE9C9', .7), RMH, (0, 0, .31)); poly([(-.50, 0), (.50, 0), (0, .42)], .7, mat('E8443A', .6), RMH, (0, 0, .62), bev=.02); box((.17, .03, .34), mat('8A5A34', .6), RMH, (0, -.28, .17)); ball(.014, mat('FFC02E', .3), RMH, (.05, -.30, .17), seg=10)
 for q in (-1, 1): box((.15, .03, .15), mat('8FD0FF', .3, emit=.3), RMH, (q*.23, -.28, .38), bev=.01)
@@ -99,7 +99,7 @@ def g4(t):   # 2: enam bulan
     cam((mix(-.05, .1, sm(0, 4.2, u)), mix(-3.2, -2.9, sm(0, 4.2, u)), 1.3), (0, .4, 1.08), 44)
 def g5(t):   # 3: sebelum umur 12
     E.T = t; u = studio(2, 'kek'); j = abs(sin(u*5))
-    DB.scale = (pop(.7, u),)*3; DB.rotation_euler = (0, .05*sin(u*2.5), 0); DB.location = (.10, .9, 1.62)
+    DB.scale = (pop(.7, u),)*3; DB.rotation_euler = (0, .05*sin(u*2.5), 0); DB.location = (.20, .9, 1.62)
     for i, f in enumerate(API): f.scale = (.022, .022, .022*(1.6+.4*sin(u*17+i*2)))
     adam.pose(-.30, .05, .06+.06*j, yaw=.4, scale=.84, hy=.15, hp=.05, lh=(-.12, -.28, .78+.08*sin(u*10)), rh=(.12, -.28, .78-.08*sin(u*10)), smile=1, op=.6, brow=.9, t=t)
     cam((mix(.1, -.05, sm(0, 4.2, u)), mix(-3.55, -3.25, sm(0, 4.2, u)), 1.25), (0, .3, 1.08), 44)
