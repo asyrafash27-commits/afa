@@ -64,7 +64,7 @@ for i, c in enumerate(('E0558A', '2F8FD8', 'E8891E', '3FA55A', '7C5CBF')):
     q = empty('sq', SN, (.29, -.05, z)); poly(CEK, .3, HJ, q, scale=.09, bev=.03); SNT.append(q)
 A.show.last = None
 E_LUAR = lambda *v: [w.pose(x=0, y=0, z=-60) for w in v]
-CUT = [0, 5.4, 9.2, 16.0, 20.2, 24.4, 30.4, 36.6, 43.0, 50]
+CUT = [0, 5.4, 9.3, 15.2, 19.9, 24.4, 31.0, 36.9, 43.0, 50]
 DD = lambda c, x: dict(x=x, y=1.42, hip=-c.hip+.60, lf=(-.12, -.43, .055), rf=(.12, -.43, .055), knee=(0, -.6, 1), legL=1.25)
 def klinik_cahaya():
     world('E9F4FF', .6); setl(KEY, 210, 'FFF3E2', (-2.4, -3.2, 4)); setl(FILL, 80, 'DDEBFF', (3.4, -3.3, 2.6)); setl(RIM, 40, 'FFFFFF', (1, 1.5, 3.4)); setl(LAMP, 0); setl(SL, 0)
@@ -104,10 +104,10 @@ def g5(t):   # 3: sebelum umur 12
     adam.pose(-.30, .05, .06+.06*j, yaw=.4, scale=.84, hy=.15, hp=.05, lh=(-.12, -.28, .78+.08*sin(u*10)), rh=(.12, -.28, .78-.08*sin(u*10)), smile=1, op=.6, brow=.9, t=t)
     cam((mix(.1, -.05, sm(0, 4.2, u)), mix(-3.55, -3.25, sm(0, 4.2, u)), 1.25), (0, .3, 1.08), 44)
 def g6(t):   # 4: dua tempat
-    E.T = t; u = studio(3, 'dua'); k_ = sm(2.6, 3.6, u); h = sin(pi*k_); BND.rotation_euler = (0, 0, .2*sin(u*7))
+    E.T = t; u = studio(3, 'dua'); k_ = sm(4.5, 5.3, u); h = sin(pi*k_); BND.rotation_euler = (0, 0, .2*sin(u*7))
     x = mix(-.42, .42, k_); j = abs(sin(u*6))*.07
     adam.pose(x, -.02, .06+.42*h+j, yaw=.5*h-.0, side=.15*sin(u*6), hy=mix(-.25, .25, k_), lh=(-.28, -.08, .72+.25*abs(sin(u*6))), rh=(.28, -.08, .72+.25*abs(cos(u*6))), lf=(-.08-.08*h, -.02, .055), rf=(.08+.08*h, -.02, .055), smile=.9, op=.7, brow=.9, t=t)
-    letak(DTK[0], (-.62, .5, 1.34), (0, .08*sin(u*3), 0), pop(2.0, u)); letak(DTK[1], (.62, .5, 1.62), (0, .08*sin(u*3+1), 0), pop(3.9, u))
+    letak(DTK[0], (-.62, .5, 1.34), (0, .08*sin(u*3), 0), pop(4.2, u)); letak(DTK[1], (.62, .5, 1.62), (0, .08*sin(u*3+1), 0), pop(5.5, u))
     cam((mix(-.12, .12, sm(0, 6, u)), mix(-3.7, -3.4, sm(0, 6, u)), 1.35), (0, .5, 1.02), 44)
 def g7(t):   # 5: senarai lengkap
     E.T = t; u = studio(4, 'senarai', 'doktor'); NOM[4].location = (.36, .3, 1.98); E_LUAR(adam); p = sm(1.0, 1.6, u)
