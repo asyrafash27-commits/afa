@@ -37,6 +37,6 @@
 ## Sumber bunyi
 
 - Suara: Chatterbox Multilingual (lesen MIT), Bahasa Melayu, dijana komputer.
-- Versi TikTok tenang (72 s, `autism-tiktok/`): suara VoxCPM2 (lesen Apache 2.0), Bahasa Melayu, dijana komputer.
+- Versi TikTok tenang (64 s, `autism-tiktok/`): suara VoxCPM2 (lesen Apache 2.0), Bahasa Melayu, dijana komputer.
 - Muzik: dijana dengan ACE-Step 1.5 Turbo (lesen MIT), instrumental.
 - Kesan bunyi: set terbina dalam HyperFrames.
