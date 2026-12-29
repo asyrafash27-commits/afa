@@ -269,6 +269,8 @@ def title(text):
         if max(f.getlength(SEP.join(l)) for l in lines) <= TEXT_W:
             break
     lines = [l[1:] if l[0] == "·" else l for l in lines]          # jangan mulakan baris dengan titik
+    if sum(w == "·" for l in lines for w in l) == 1 and len(lines) == 2:
+        lines = [[w for w in l if w != "·"] if l[-1] == "·" else l for l in lines]   # dua perkara, dua baris: titik tidak perlu
     n, flat = sum(map(len, lines)), [w for l in lines for w in l]
     gold = [i >= n - len(lines[-1]) if len(lines) > 1 else any(c.isdigit() for c in w) for i, w in enumerate(flat)]
     bar_y = round(TITLE_CY + size * 1.22 * len(lines) / 2 + 12)

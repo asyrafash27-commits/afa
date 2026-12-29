@@ -1,0 +1,89 @@
+{
+  "output": "video06.mp4",
+  "tajuk": "Taman yang mendidik",
+  "kapsyen": "Bila taman jadi bilik darjah. #Pertanian #Kelulut #PendidikanKhas #CikguOsman #Brunei",
+  "kelajuan": "-20%",
+  "jeda": {
+    "ayat": 1.6,
+    "babak": 2.2,
+    "akhir": 4.6
+  },
+  "muzik": -27,
+  "sfx": 0.8,
+  "kuat": 0,
+  "hook": {
+    "gambar": "WA0161",
+    "atas": "KELAS",
+    "besar": "TANPA DINDING!",
+    "sehingga_perkataan": 4,
+    "garis_bawah": 625,
+    "kad_zum": [
+      0.1,
+      0.12,
+      1,
+      0.88
+    ]
+  },
+  "thumbnail": {
+    "label": "VLOG 6",
+    "kad_zum": [
+      0.1,
+      0.12,
+      1,
+      0.88
+    ],
+    "kad_y": 1125,
+    "garis_bawah": 790,
+    "baris_y": 1500,
+    "baris": [
+      "Taman yang mendidik"
+    ],
+    "tarikh": "Program pertanian"
+  },
+  "babak": [
+    {
+      "gambar": [
+        "WA0161"
+      ],
+      "teks": "Kelas tanpa dinding",
+      "suara": "Ini pun kelas juga. Kelas tanpa dinding!"
+    },
+    {
+      "gambar": [
+        "1028-093623"
+      ],
+      "teks": "Program pertanian",
+      "suara": "Di Pusat Bahagia, ada pelbagai tanaman hiasan dan herba yang dijaga dengan penuh kasih sayang."
+    },
+    {
+      "gambar": [
+        "WA0161"
+      ],
+      "teks": "Rumah~Hijau · Taman~Madu~Kelulut",
+      "suara": "Ada rumah hijau dan juga Taman Madu Kelulut. Menarik, bukan?",
+      "zum": {
+        "WA0161": [
+          0.1,
+          0.1,
+          0.9,
+          0.7
+        ]
+      }
+    },
+    {
+      "gambar": [
+        "1028-093623"
+      ],
+      "teks": "Sabar · Tanggungjawab · Berdikari",
+      "suara": "Berkebun melatih kesabaran, tanggungjawab dan pergerakan tangan. Pokok membesar, keyakinan pun ikut membesar.",
+      "zum": {
+        "1028-093623": [
+          0.29,
+          0.2,
+          1,
+          0.9
+        ]
+      }
+    }
+  ]
+}
