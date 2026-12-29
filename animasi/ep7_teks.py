@@ -1,6 +1,6 @@
 """Masa suara, sari kata, tajuk dan muzik Episod 7 (saat)"""
-MULA = [.5, 4.9, 8.6, 14.3, 20.6, 25.6, 31.6, 37.5, 43.9]; PERLAHAN = (8,)
-SK = [(1.3, 4.5, 'Ramai yang nampak, apa yang Adam tak boleh buat.'), (5.3, 8.6, 'Tapi ibu nampak, siapa Adam sebenarnya.'), (9.35, 11.2, 'Dia sangat kreatif.'), (11.5, 14.4, 'Kotak kosong pun, jadi kapal angkasa!'),
+MULA = [.5, 4.9, 9.0, 14.3, 20.6, 25.6, 31.6, 37.5, 43.9]; PERLAHAN = (8,)
+SK = [(1.3, 4.5, 'Ramai yang nampak, apa yang Adam tak boleh buat.'), (5.3, 8.6, 'Tapi ibu nampak, siapa Adam sebenarnya.'), (9.55, 11.35, 'Dia sangat kreatif.'), (11.5, 14.4, 'Kotak pun, jadi kapal angkasa!'),
  (14.75, 16.2, 'Dia penuh tenaga.'), (16.25, 19.2, 'Bila jatuh, dia bangun semula.'), (21.1, 22.0, 'Dia penyayang.'), (22.05, 24.6, 'Dia tahu, bila kawan bersedih.'),
  (26.0, 28.1, 'ADHD tak hilang begitu saja.'), (28.15, 31.0, 'Tapi dengan sokongan, Adam boleh berjaya.'), (32.5, 36.6, 'Suatu hari nanti, dia akan terbang tinggi!'),
  (38.0, 39.2, 'Adam berbisik...'), (39.55, 41.3, 'Terima kasih, ibu.'), (41.4, 43.4, 'Terima kasih, ayah.'), (44.2, 47.3, 'Fahami. Sokong. Sayangi.')]
