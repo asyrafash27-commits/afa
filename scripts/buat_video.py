@@ -74,8 +74,8 @@ def fetch(codes):
 
 class Photo:
     """Melintang: gambar penuh (tanpa potong) atas latar kabur. Menegak: penuhi skrin."""
-    def __init__(self, im, focus_x, card=False):
-        self.wide = card or im.width / im.height > 0.8    # card: gambar menegak pun dibingkai penuh
+    def __init__(self, im, focus_x, card=False, cover=False):
+        self.wide = not cover and (card or im.width / im.height > 0.8)    # card: gambar menegak pun dibingkai penuh
         self.focus_x = focus_x
         if self.wide:
             bg = ImageOps.fit(im, (W // 4, H // 4)).filter(ImageFilter.GaussianBlur(14))
@@ -144,12 +144,15 @@ class Hook:
     def __init__(self, photo, alpha, small, big, base=800, down=0):
         self.ph, self.down = photo, down             # down: turunkan gambar jika kepala terlalu dekat tepi atas
         h, w = photo.im.shape[:2]
-        a = np.asarray(alpha.resize((w, h), Image.LANCZOS))
+        a = np.asarray(alpha.resize((w, h), Image.LANCZOS)) if alpha else np.zeros((h, w), np.uint8)
         a = np.clip((a.astype(np.float32) - 120) / 110, 0, 1) * 255   # buang pinggir kabur
         self.a, self.punch = a.astype(np.uint8), 1e9
         src = photo.im if not down else np.asarray(without_subject(Image.fromarray(photo.im), alpha.resize((w, h))))
         far = cv2.GaussianBlur(src, (0, 0), 7).astype(np.float32)
         self.far = (far * np.array([0.52, 0.56, 0.66])).astype(np.uint8)     # latar gelap dan kabur
+        if alpha is None:                              # tiada potongan: gambar jelas, bahagian atas gelap
+            dark = np.clip((np.arange(h) - base * 0.95) / (h * 0.16), 0, 1)[:, None, None] * 0.65 + 0.35
+            self.far = (photo.im * dark).astype(np.uint8)
         f = font(400, 100, "league-gothic", big)
         f = font(400, int(100 * 1010 / f.getlength(big)), "league-gothic", big)
         txt = Image.new("RGBA", (W, H))
@@ -244,7 +247,7 @@ def wrap(words, fnt):
 
 def title(text):
     # utamakan satu baris; jika terlalu kecil baru dua baris
-    for size, one in [(s, True) for s in range(104, 62 if SEP else 82, -2)] + [(s, False) for s in range(104, 50, -2)]:
+    for size, one in [(s, True) for s in range(104, 62 if SEP else 82, -2)] + [(s, len(tokens(text)) == 1) for s in range(104, 48, -2)]:
         f = font(800, size, text=text)
         lines = [tokens(text)] if one else wrap(tokens(text), f)
         if max(f.getlength(SEP.join(l)) for l in lines) <= TEXT_W:
@@ -463,7 +466,7 @@ def main():
             end = t + lead + words[wi][0] - 0.15
             code, quick = hook["gambar"], hook.get("imbasan", [])
             q0 = end - 0.22 * len(quick)
-            shots.append((0, q0, Hook(Photo(photos[code], focus(code)), cutout(photos[code], code), hook["atas"], hook["besar"], hook.get("garis_bawah", 800), hook.get("turun", 0))))
+            shots.append((0, q0, Hook(Photo(photos[code], focus(code), cover=True), None if hook.get("tanpa_potongan") else cutout(photos[code], code), hook["atas"], hook["besar"], hook.get("garis_bawah", 800), hook.get("turun", 0))))
             shots[0][2].punch = lead + words[1][0]
             sfx += [("whoosh-short", lead + words[1][0], 0.3), ("impact-bass-1", 0.06, 0.55)] + ([("whoosh", q0, 0.35)] if quick else [])
             for q, c in enumerate(quick):
@@ -471,7 +474,10 @@ def main():
                 sfx.append(("click-soft", q0 + 0.22 * q, 0.5))
             cuts[0] = t_title = end
         for q, (c, a, z) in enumerate(zip(b["gambar"], cuts, cuts[1:] + [t + dur])):
-            shots.append((a, z, Photo(photos[c], focus(c), c in spec.get("kad", []))))
+            pic, box = photos[c], b.get("zum", {}).get(c)              # zum: [x0, y0, x1, y1] sebagai pecahan 0-1
+            if box:
+                pic = pic.crop([round(v * d) for v, d in zip(box, pic.size * 2)])
+            shots.append((a, z, Photo(pic, focus(c), bool(box) or c in spec.get("kad", []))))
             if a > 0:
                 sfx.append(("whoosh" if q == 0 else "whoosh-short", a, 0.4))
                 flash += [a] if q == 0 else []

@@ -77,3 +77,5 @@ Hanya bersihkan bunyi bising; jangan ubah kelajuan atau tiru suara.
 - `label` dalam `thumbnail`: nombor siri di atas tajuk, cth. "VLOG 2"
 - `turun` dalam `hook`, `kepala_y` dalam `thumbnail`: turunkan gambar jika kepala dekat dengan tepi atas (contoh: video03).
   Latar di atas dipantulkan tanpa orang; semak bingkai pertama
+- `tanpa_potongan` dalam `hook`/`thumbnail`: gambar penuh yang jelas dengan bahagian atas gelap, untuk gambar tanpa subjek utama (contoh: video04)
+- `zum` dalam babak: `{"kod": [x0, y0, x1, y1]}` (0-1), untuk gambar yang diulang; pastikan tiada kepala terpotong

@@ -1,0 +1,87 @@
+{
+  "output": "video04.mp4",
+  "tajuk": "Tangan yang berkarya",
+  "kapsyen": "Dari jarum dan benang lahir keyakinan. #KemahiranHidup #PendidikanKhas #CikguOsman #Brunei #OKUBoleh",
+  "kelajuan": "-17%",
+  "jeda": {
+    "ayat": 1.3,
+    "babak": 2.0,
+    "akhir": 4.0
+  },
+  "fokus_x": {
+    "1028-095547": 0.54
+  },
+  "muzik": -27,
+  "sfx": 0.8,
+  "kuat": 0,
+  "hook": {
+    "gambar": "1028-095547",
+    "atas": "SIAPA KATA MEREKA",
+    "besar": "TAK MAMPU?",
+    "sehingga_perkataan": 5,
+    "garis_bawah": 660,
+    "tanpa_potongan": true
+  },
+  "thumbnail": {
+    "label": "VLOG 4",
+    "tanpa_potongan": true,
+    "skala": 0.625,
+    "kepala": [
+      0.54,
+      0.4
+    ],
+    "kepala_y": 820,
+    "garis_bawah": 802,
+    "baris": [
+      "Tangan yang",
+      "berkarya"
+    ],
+    "tarikh": "Kelas jahitan"
+  },
+  "babak": [
+    {
+      "gambar": [
+        "1028-095547"
+      ],
+      "teks": "Siapa kata mereka tak mampu?",
+      "suara": "Siapa kata mereka tidak mampu? Tengok ini!"
+    },
+    {
+      "gambar": [
+        "1028-095547"
+      ],
+      "teks": "Kelas jahitan",
+      "suara": "Di kelas jahitan, pelatih belajar menjahit songkok, beg, apron, bantal dan banyak lagi.",
+      "zum": {
+        "1028-095547": [
+          0.29,
+          0.33,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "gambar": [
+        "1028-095524"
+      ],
+      "teks": "Hasil kerja sendiri",
+      "suara": "Lihat hasilnya. Kemas dan cantik! Pelajar kami pun teruja membeleknya satu per satu."
+    },
+    {
+      "gambar": [
+        "1028-095524"
+      ],
+      "teks": "Kemahiran~=~masa~depan",
+      "suara": "Kemahiran begini membina keyakinan dan boleh menjadi sumber pendapatan. Inilah pendidikan yang memberi makna.",
+      "zum": {
+        "1028-095524": [
+          0.587,
+          0.17,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}
