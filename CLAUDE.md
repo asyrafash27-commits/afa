@@ -74,3 +74,4 @@ Hanya bersihkan bunyi bising; jangan ubah kelajuan atau tiru suara.
 - `sebutan`: ejaan khas untuk suara sahaja, cth. `{"SHBIE": "S.H.B.I.E"}`; sarikata tidak berubah
 - `kad`: gambar menegak yang perlu dibingkai penuh (elak tajuk menutup kepala)
 - `garis_bawah` dalam `hook` dan `thumbnail`: naikkan tulisan gergasi jika kepala menutup huruf
+- `label` dalam `thumbnail`: nombor siri di atas tajuk, cth. "VLOG 2"

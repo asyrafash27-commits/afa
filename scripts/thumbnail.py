@@ -56,6 +56,11 @@ f = font(800, 56)
 w = f.getlength(th["tarikh"]) + 90
 d.rounded_rectangle((W / 2 - w / 2, y - 22, W / 2 + w / 2, y + 74), 48, fill=RED)
 d.text((W / 2, y + 26), th["tarikh"], font=f, fill=WHITE, anchor="mm")
+if th.get("label"):                                                # cth. "VLOG 2", atas tajuk
+    f = font(800, 70, text=th["label"])
+    w = f.getlength(th["label"]) + 90
+    d.rounded_rectangle((W / 2 - w / 2, 256, W / 2 + w / 2, 362), 53, fill=WHITE, outline=(30, 10, 20), width=5)
+    d.text((W / 2, 309), th["label"], font=f, fill=RED, anchor="mm")
 out = ROOT / "output" / (Path(spec["output"]).stem + "-thumbnail.jpg")
 card.convert("RGB").save(out, quality=95)
 print(out)
