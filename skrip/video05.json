@@ -1,0 +1,89 @@
+{
+  "output": "video05.mp4",
+  "tajuk": "Dari dapur Pusat Bahagia",
+  "kapsyen": "Belajar paling sedap ialah sambil memasak. #KelasMasakan #Brunei #CikguOsman #PendidikanKhas #PusatBahagia",
+  "kelajuan": "-17%",
+  "jeda": {
+    "ayat": 1.3,
+    "babak": 1.9,
+    "akhir": 3.9
+  },
+  "muzik": -27,
+  "sfx": 0.8,
+  "kuat": 0,
+  "hook": {
+    "gambar": "1028-103649",
+    "atas": "BAU SEDAP",
+    "besar": "DARI MANA NI?",
+    "sehingga_perkataan": 6,
+    "garis_bawah": 640,
+    "kad_zum": [
+      0.24,
+      0.56,
+      0.8,
+      1
+    ]
+  },
+  "thumbnail": {
+    "label": "VLOG 5",
+    "kad_zum": [
+      0.24,
+      0.56,
+      0.8,
+      1
+    ],
+    "kad_y": 1120,
+    "garis_bawah": 802,
+    "baris_y": 1490,
+    "baris": [
+      "Dari dapur Pusat Bahagia"
+    ],
+    "tarikh": "Kelas masakan"
+  },
+  "babak": [
+    {
+      "gambar": [
+        "1028-103649"
+      ],
+      "teks": "Bau sedap dari mana ni?",
+      "suara": "Hmm, bau sedap dari mana ni? Jom masuk dapur!"
+    },
+    {
+      "gambar": [
+        "WA0089"
+      ],
+      "teks": "Kelas masakan",
+      "suara": "Dapurnya lengkap dengan ketuhar dan pembuat wafel. Di sinilah kemahiran memasak diasah."
+    },
+    {
+      "gambar": [
+        "1028-103649"
+      ],
+      "teks": "Jom cuba bungkus!",
+      "suara": "Pelajar kami turut mencuba membungkus pulut bersantan dengan daun. Nampak senang, tetapi perlu teliti!",
+      "zum": {
+        "1028-103649": [
+          0.155,
+          0,
+          1,
+          0.76
+        ]
+      }
+    },
+    {
+      "gambar": [
+        "1028-103649"
+      ],
+      "teks": "Belajar sambil buat",
+      "suara": "Belajar sambil buat lebih mudah diingat. Kemahiran memasak juga bekal untuk hidup berdikari.",
+      "zum": {
+        "1028-103649": [
+          0.24,
+          0.56,
+          0.8,
+          1
+        ]
+      }
+    }
+  ]
+}
