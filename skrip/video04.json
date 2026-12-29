@@ -15,26 +15,31 @@
   "sfx": 0.8,
   "kuat": 0,
   "hook": {
-    "gambar": "1028-095547",
+    "gambar": "1028-095524",
     "atas": "SIAPA KATA MEREKA",
     "besar": "TAK MAMPU?",
     "sehingga_perkataan": 5,
-    "garis_bawah": 660,
-    "tanpa_potongan": true
+    "garis_bawah": 640,
+    "kad_zum": [
+      0.604,
+      0.655,
+      1,
+      1
+    ]
   },
   "thumbnail": {
     "label": "VLOG 4",
-    "tanpa_potongan": true,
-    "skala": 0.625,
-    "kepala": [
-      0.54,
-      0.4
+    "kad_zum": [
+      0.604,
+      0.655,
+      1,
+      1
     ],
-    "kepala_y": 820,
+    "kad_y": 1120,
     "garis_bawah": 802,
+    "baris_y": 1490,
     "baris": [
-      "Tangan yang",
-      "berkarya"
+      "Tangan yang berkarya"
     ],
     "tarikh": "Kelas jahitan"
   },
@@ -44,7 +49,7 @@
         "1028-095547"
       ],
       "teks": "Siapa kata mereka tak mampu?",
-      "suara": "Siapa kata mereka tidak mampu? Tengok ini!"
+      "suara": "Siapa kata mereka tidak mampu? Mereka sangat berkemahiran!"
     },
     {
       "gambar": [

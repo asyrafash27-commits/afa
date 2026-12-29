@@ -78,4 +78,5 @@ Hanya bersihkan bunyi bising; jangan ubah kelajuan atau tiru suara.
 - `turun` dalam `hook`, `kepala_y` dalam `thumbnail`: turunkan gambar jika kepala dekat dengan tepi atas (contoh: video03).
   Latar di atas dipantulkan tanpa orang; semak bingkai pertama
 - `tanpa_potongan` dalam `hook`/`thumbnail`: gambar penuh yang jelas dengan bahagian atas gelap, untuk gambar tanpa subjek utama (contoh: video04)
+- `kad_zum` dalam `hook`/`thumbnail`: [x0, y0, x1, y1], kad sebahagian gambar sahaja, cth. hasil kerja tanpa muka orang (contoh: video04)
 - `zum` dalam babak: `{"kod": [x0, y0, x1, y1]}` (0-1), untuk gambar yang diulang; pastikan tiada kepala terpotong

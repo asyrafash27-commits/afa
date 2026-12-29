@@ -139,6 +139,20 @@ def without_subject(im, alpha):
     return Image.fromarray(cv2.GaussianBlur(out, (0, 0), 2)).resize(im.size, Image.BICUBIC)
 
 
+def poster(im, box, cy, width):
+    """Kad sebahagian gambar (box: x0, y0, x1, y1 pecahan 0-1) atas latar kabur gelap, 1080x1920."""
+    im = im.crop([round(v * d) for v, d in zip(box, im.size * 2)])
+    out = ImageOps.fit(im, (W, H)).filter(ImageFilter.GaussianBlur(45)).point(lambda v: v * 0.45).convert("RGBA")
+    c = ImageOps.expand(im.resize((width, round(width * im.height / im.width)), Image.LANCZOS), 8, WHITE).convert("RGBA")
+    c = c.rotate(-2.5, expand=True, resample=Image.BICUBIC)
+    at = ((W - c.width) // 2, cy - c.height // 2)
+    shade = Image.new("RGBA", (W, H))
+    shade.paste((0, 0, 0, 190), (at[0], at[1] + 14), c.getchannel("A"))
+    out.alpha_composite(shade.filter(ImageFilter.GaussianBlur(24)))
+    out.alpha_composite(c, at)
+    return out.convert("RGB")
+
+
 class Hook:
     """Tulisan gergasi di belakang kepala; sudah kelihatan pada bingkai pertama."""
     def __init__(self, photo, alpha, small, big, base=800, down=0):
@@ -150,9 +164,11 @@ class Hook:
         src = photo.im if not down else np.asarray(without_subject(Image.fromarray(photo.im), alpha.resize((w, h))))
         far = cv2.GaussianBlur(src, (0, 0), 7).astype(np.float32)
         self.far = (far * np.array([0.52, 0.56, 0.66])).astype(np.uint8)     # latar gelap dan kabur
-        if alpha is None:                              # tiada potongan: gambar jelas, bahagian atas gelap
+        if alpha is None and photo.im.shape[1] != W:                              # tiada potongan: gambar jelas, bahagian atas gelap
             dark = np.clip((np.arange(h) - base * 0.95) / (h * 0.16), 0, 1)[:, None, None] * 0.65 + 0.35
             self.far = (photo.im * dark).astype(np.uint8)
+        elif alpha is None:
+            self.far = photo.im
         f = font(400, 100, "league-gothic", big)
         f = font(400, int(100 * 1010 / f.getlength(big)), "league-gothic", big)
         txt = Image.new("RGBA", (W, H))
@@ -466,7 +482,10 @@ def main():
             end = t + lead + words[wi][0] - 0.15
             code, quick = hook["gambar"], hook.get("imbasan", [])
             q0 = end - 0.22 * len(quick)
-            shots.append((0, q0, Hook(Photo(photos[code], focus(code), cover=True), None if hook.get("tanpa_potongan") else cutout(photos[code], code), hook["atas"], hook["besar"], hook.get("garis_bawah", 800), hook.get("turun", 0))))
+            pic = photos[code]
+            if hook.get("kad_zum"):                    # hook dengan kad sebahagian gambar sahaja
+                pic, hook["tanpa_potongan"] = poster(pic, hook["kad_zum"], 1000, 900), True
+            shots.append((0, q0, Hook(Photo(pic, focus(code), cover=True), None if hook.get("tanpa_potongan") else cutout(photos[code], code), hook["atas"], hook["besar"], hook.get("garis_bawah", 800), hook.get("turun", 0))))
             shots[0][2].punch = lead + words[1][0]
             sfx += [("whoosh-short", lead + words[1][0], 0.3), ("impact-bass-1", 0.06, 0.55)] + ([("whoosh", q0, 0.35)] if quick else [])
             for q, c in enumerate(quick):

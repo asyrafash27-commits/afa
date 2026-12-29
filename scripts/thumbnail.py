@@ -5,13 +5,17 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
-from buat_video import H, RED, ROOT, W, WHITE, YELLOW, cutout, fetch, font, set_lang, without_subject
+from buat_video import H, RED, ROOT, W, WHITE, YELLOW, cutout, fetch, font, poster, set_lang, without_subject
 
 spec = json.loads(Path(sys.argv[1]).read_text())
 set_lang(spec)
 hook, th = spec["hook"], spec["thumbnail"]
 code = hook["gambar"]
 im = fetch([code])[code]
+kad = th.get("kad_zum")
+if kad:                                                              # kad sebahagian gambar sahaja
+    im = poster(im, kad, th.get("kad_y", 1120), 880)
+    th.update(tanpa_potongan=True, skala=1, kepala=[0.5, 0.5], kepala_y=H // 2)
 plain = th.get("tanpa_potongan")                                     # gambar jelas, tanpa subjek di depan tulisan
 alpha = Image.new("L", im.size) if plain else cutout(im, code).point(lambda v: max(0, min(255, round((v - 120) * 255 / 110))))
 k, (fx, fy), (px, py) = th["skala"], th["kepala"], (540, th.get("kepala_y", 745))       # puncak kepala (0-1) diletak pada px,py
@@ -23,7 +27,9 @@ card = Image.new("RGB", (W, H))
 up = max(0, pos[1])                                                  # penuhi ruang atas dengan pantulan
 card.paste(Image.fromarray(cv2.copyMakeBorder(np.asarray(without_subject(big, mask) if up and not plain else big), up, 0, 0, 0, cv2.BORDER_REFLECT)), (pos[0], pos[1] - up))
 base = th.get("garis_bawah", 850)
-if plain:
+if kad:
+    card = card.convert("RGBA")
+elif plain:
     ramp = np.clip((np.arange(H) - base * 0.95) / 300, 0, 1)[:, None, None] * 0.65 + 0.35
     card = Image.fromarray((np.asarray(card) * ramp).astype(np.uint8)).convert("RGBA")
 else:
@@ -53,12 +59,13 @@ card.alpha_composite(fg)
 
 fade = Image.new("L", (1, H))
 for y in range(H):
-    fade.putpixel((0, y), round(235 * max(0, min(1, (y - 1180) / 330))))
+    fade.putpixel((0, y), round(235 * max(0, min(1, (y - (1330 if kad else 1180)) / (150 if kad else 330)))))
 card.paste((16, 12, 17, 255), (0, 0), fade.resize((W, H)))
 d = ImageDraw.Draw(card)
-y = 1355
+y = th.get("baris_y", 1355)
 for n, line in enumerate(th["baris"]):
     f = font(800, 84, text=line)
+    f = font(800, min(84, int(84 * 900 / f.getlength(line))), text=line)
     d.text((W / 2, y), line, font=f, fill=WHITE if n == 0 else YELLOW, anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
     y += 98
 f = font(800, 56)
