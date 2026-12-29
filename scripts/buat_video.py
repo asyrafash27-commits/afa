@@ -130,15 +130,25 @@ def cutout(im, code):
     return Image.open(png)
 
 
+def without_subject(im, alpha):
+    """Latar tanpa orang (kasar, untuk dikaburkan), supaya pantulan tidak menunjukkan orang terbalik."""
+    small = (im.width // 12, im.height // 12)
+    mask = np.asarray(alpha.resize(small, Image.BILINEAR)) > 12
+    mask = cv2.dilate(mask.astype(np.uint8), np.ones((15, 15), np.uint8))
+    out = cv2.inpaint(np.asarray(im.resize(small, Image.LANCZOS)).copy(), mask, 7, cv2.INPAINT_TELEA)
+    return Image.fromarray(cv2.GaussianBlur(out, (0, 0), 2)).resize(im.size, Image.BICUBIC)
+
+
 class Hook:
     """Tulisan gergasi di belakang kepala; sudah kelihatan pada bingkai pertama."""
-    def __init__(self, photo, alpha, small, big, base=800):
-        self.ph = photo
+    def __init__(self, photo, alpha, small, big, base=800, down=0):
+        self.ph, self.down = photo, down             # down: turunkan gambar jika kepala terlalu dekat tepi atas
         h, w = photo.im.shape[:2]
         a = np.asarray(alpha.resize((w, h), Image.LANCZOS))
         a = np.clip((a.astype(np.float32) - 120) / 110, 0, 1) * 255   # buang pinggir kabur
         self.a, self.punch = a.astype(np.uint8), 1e9
-        far = cv2.GaussianBlur(photo.im, (0, 0), 7).astype(np.float32)
+        src = photo.im if not down else np.asarray(without_subject(Image.fromarray(photo.im), alpha.resize((w, h))))
+        far = cv2.GaussianBlur(src, (0, 0), 7).astype(np.float32)
         self.far = (far * np.array([0.52, 0.56, 0.66])).astype(np.uint8)     # latar gelap dan kabur
         f = font(400, 100, "league-gothic", big)
         f = font(400, int(100 * 1010 / f.getlength(big)), "league-gothic", big)
@@ -159,11 +169,11 @@ class Hook:
         h, w = self.ph.im.shape[:2]
         s = 1.0 + 0.07 * p + 0.05 * (1 - ease(e / 0.35)) + 0.10 * ease((e - self.punch) / 0.3)
         tx = min(0, max(W - s * w, W / 2 - s * w * self.ph.focus_x))
-        M = np.float32([[s, 0, tx], [0, s, -(s - 1) * h * 0.38]])
+        M = np.float32([[s, 0, tx], [0, s, self.down - (s - 1) * h * 0.38]])
         go = lambda im, m: cv2.warpAffine(im, m, (W, H), flags=cv2.INTER_LINEAR)
         k = 1 - 0.10 * (1 - back(e / 0.35)) + 0.015 * p
         T = go(self.txt, np.float32([[k, 0, W / 2 * (1 - k)], [0, k, 620 * (1 - k)]]))
-        out = go(self.far, M).astype(np.float32)
+        out = cv2.warpAffine(self.far, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
         ta = T[..., 3:].astype(np.float32) / 255
         out += (T[..., :3] - out) * ta
         out += (go(self.ph.im, M) - out) * (go(self.a, M)[..., None].astype(np.float32) / 255)
@@ -238,8 +248,9 @@ def title(text):
         lines = [tokens(text)] if one else wrap(tokens(text), f)
         if max(f.getlength(SEP.join(l)) for l in lines) <= TEXT_W:
             break
-    n = sum(map(len, lines))
-    gold = [i >= n - len(lines[-1]) if len(lines) > 1 else any(c.isdigit() for c in w) for i, w in enumerate(tokens(text))]
+    lines = [l[1:] if l[0] == "·" else l for l in lines]          # jangan mulakan baris dengan titik
+    n, flat = sum(map(len, lines)), [w for l in lines for w in l]
+    gold = [i >= n - len(lines[-1]) if len(lines) > 1 else any(c.isdigit() for c in w) for i, w in enumerate(flat)]
     bar_y = round(TITLE_CY + size * 1.22 * len(lines) / 2 + 12)
     bar_w = max(f.getlength(SEP.join(l)) for l in lines) * 0.5
     return layer(lines, f, TITLE_CY, [YELLOW if g else WHITE for g in gold], 5), bar_y, bar_w
@@ -451,7 +462,7 @@ def main():
             end = t + lead + words[wi][0] - 0.15
             code, quick = hook["gambar"], hook.get("imbasan", [])
             q0 = end - 0.22 * len(quick)
-            shots.append((0, q0, Hook(Photo(photos[code], focus(code)), cutout(photos[code], code), hook["atas"], hook["besar"], hook.get("garis_bawah", 800))))
+            shots.append((0, q0, Hook(Photo(photos[code], focus(code)), cutout(photos[code], code), hook["atas"], hook["besar"], hook.get("garis_bawah", 800), hook.get("turun", 0))))
             shots[0][2].punch = lead + words[1][0]
             sfx += [("whoosh-short", lead + words[1][0], 0.3), ("impact-bass-1", 0.06, 0.55)] + ([("whoosh", q0, 0.35)] if quick else [])
             for q, c in enumerate(quick):

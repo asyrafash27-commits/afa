@@ -2,8 +2,10 @@
 Semua teks dalam y 240-1680 supaya selamat pada grid profil 3:4."""
 import json, sys
 from pathlib import Path
+import cv2
+import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
-from buat_video import H, RED, ROOT, W, WHITE, YELLOW, cutout, fetch, font, set_lang
+from buat_video import H, RED, ROOT, W, WHITE, YELLOW, cutout, fetch, font, set_lang, without_subject
 
 spec = json.loads(Path(sys.argv[1]).read_text())
 set_lang(spec)
@@ -11,13 +13,14 @@ hook, th = spec["hook"], spec["thumbnail"]
 code = hook["gambar"]
 im = fetch([code])[code]
 alpha = cutout(im, code).point(lambda v: max(0, min(255, round((v - 120) * 255 / 110))))
-k, (fx, fy), (px, py) = th["skala"], th["kepala"], (540, 745)       # puncak kepala (0-1) diletak pada px,py
+k, (fx, fy), (px, py) = th["skala"], th["kepala"], (540, th.get("kepala_y", 745))       # puncak kepala (0-1) diletak pada px,py
 size = (round(im.width * k), round(im.height * k))
 pos = (round(px - fx * size[0]), round(py - fy * size[1]))
 big, mask = im.resize(size, Image.LANCZOS), alpha.resize(size, Image.LANCZOS)
 
 card = Image.new("RGB", (W, H))
-card.paste(big, pos)
+up = max(0, pos[1])                                                  # penuhi ruang atas dengan pantulan
+card.paste(Image.fromarray(cv2.copyMakeBorder(np.asarray(without_subject(big, mask) if up else big), up, 0, 0, 0, cv2.BORDER_REFLECT)), (pos[0], pos[1] - up))
 card = ImageEnhance.Brightness(card.filter(ImageFilter.GaussianBlur(9))).enhance(0.55).convert("RGBA")
 glow = Image.new("RGBA", (W, H))
 ImageDraw.Draw(glow).ellipse((90, 420, 990, 1500), fill=(255, 214, 130, 80))

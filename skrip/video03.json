@@ -1,0 +1,78 @@
+{
+  "output": "video03.mp4",
+  "tajuk": "Pusat Bahagia, Tutong",
+  "kapsyen": "Setiap insan ada potensi. #PusatBahagia #Tutong #OKUBoleh #CikguOsman #PendidikanKhas",
+  "kelajuan": "-17%",
+  "jeda": {
+    "ayat": 1.1,
+    "babak": 1.7,
+    "akhir": 3.7
+  },
+  "fokus_x": {
+    "WA0077": 0.575
+  },
+  "kad": [
+    "WA0077"
+  ],
+  "muzik": -27,
+  "sfx": 0.8,
+  "kuat": 0,
+  "hook": {
+    "gambar": "WA0077",
+    "atas": "NAMA PUN PUSAT",
+    "besar": "BAHAGIA!",
+    "sehingga_perkataan": 4,
+    "imbasan": [
+      "WA0016",
+      "WA0069"
+    ],
+    "garis_bawah": 790,
+    "turun": 565
+  },
+  "thumbnail": {
+    "label": "VLOG 3",
+    "skala": 0.41,
+    "kepala": [
+      0.575,
+      0.09
+    ],
+    "garis_bawah": 900,
+    "baris": [
+      "Setiap insan",
+      "ada potensi"
+    ],
+    "tarikh": "Pusat Bahagia, Tutong",
+    "kepala_y": 840
+  },
+  "babak": [
+    {
+      "gambar": [
+        "WA0084"
+      ],
+      "teks": "Nama pun Pusat Bahagia",
+      "suara": "Nama pun Pusat Bahagia. Memang bahagia kami berada di sini!"
+    },
+    {
+      "gambar": [
+        "WA0016"
+      ],
+      "teks": "Daerah Tutong",
+      "suara": "Pada 28 Oktober, kami melawat Pusat Bahagia JAPEM di Daerah Tutong. Sambutannya sungguh mesra."
+    },
+    {
+      "gambar": [
+        "WA0069"
+      ],
+      "teks": "Pertanian · Masakan · Jahitan",
+      "suara": "Kami diperkenalkan dengan program pusat ini, antaranya pertanian, masakan dan jahitan."
+    },
+    {
+      "gambar": [
+        "WA0077",
+        "WA0084"
+      ],
+      "teks": "Setiap insan ada potensi",
+      "suara": "Saya berbesar hati menandatangani buku pelawat. Pengajaran pertama: setiap insan ada potensi, asalkan diberi peluang."
+    }
+  ]
+}

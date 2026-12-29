@@ -75,3 +75,5 @@ Hanya bersihkan bunyi bising; jangan ubah kelajuan atau tiru suara.
 - `kad`: gambar menegak yang perlu dibingkai penuh (elak tajuk menutup kepala)
 - `garis_bawah` dalam `hook` dan `thumbnail`: naikkan tulisan gergasi jika kepala menutup huruf
 - `label` dalam `thumbnail`: nombor siri di atas tajuk, cth. "VLOG 2"
+- `turun` dalam `hook`, `kepala_y` dalam `thumbnail`: turunkan gambar jika kepala dekat dengan tepi atas (contoh: video03).
+  Latar di atas dipantulkan tanpa orang; semak bingkai pertama
