@@ -33,6 +33,7 @@ base = th.get("garis_bawah", 850)
 d.text((W / 2, base), hook["besar"], font=f, fill=YELLOW, anchor="ms", stroke_width=6, stroke_fill=(30, 10, 20))
 top = base + f.getbbox(hook["besar"], anchor="ls")[1]
 g = font(400, 165, "league-gothic", hook["atas"])
+g = font(400, min(165, int(165 * 820 / g.getlength(hook["atas"]))), "league-gothic", hook["atas"])   # muat dalam skrin
 tag = Image.new("RGBA", (round(g.getlength(hook["atas"])) + 90, 180), (*RED, 255))
 ImageDraw.Draw(tag).text((tag.width / 2, 92), hook["atas"], font=g, fill=WHITE, anchor="mm")
 tag = tag.rotate(3, expand=True, resample=Image.BICUBIC)

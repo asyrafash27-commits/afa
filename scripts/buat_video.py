@@ -157,6 +157,7 @@ class Hook:
         d.text((W / 2, base), big, font=f, fill=(*YELLOW, 255), anchor="ms", stroke_width=4, stroke_fill=(30, 10, 20))
         top = base - f.getbbox(big, anchor="ls")[1] * -1
         g = font(400, 150, "league-gothic", small)
+        g = font(400, min(150, int(150 * 820 / g.getlength(small))), "league-gothic", small)   # muat dalam skrin
         tag = Image.new("RGBA", (round(g.getlength(small)) + 90, 180))
         ImageDraw.Draw(tag).rectangle((0, 0, *tag.size), fill=(*RED, 255))
         ImageDraw.Draw(tag).text((tag.width / 2, 92), small, font=g, fill=WHITE, anchor="mm")

@@ -19,14 +19,14 @@
   "kuat": 0,
   "hook": {
     "gambar": "WA0077",
-    "atas": "NAMA PUN PUSAT",
-    "besar": "BAHAGIA!",
-    "sehingga_perkataan": 4,
+    "atas": "SESUAI DENGAN NAMANYA",
+    "besar": "PUSAT BAHAGIA!",
+    "sehingga_perkataan": 5,
     "imbasan": [
       "WA0016",
       "WA0069"
     ],
-    "garis_bawah": 790,
+    "garis_bawah": 685,
     "turun": 565
   },
   "thumbnail": {
@@ -36,7 +36,7 @@
       0.575,
       0.09
     ],
-    "garis_bawah": 900,
+    "garis_bawah": 855,
     "baris": [
       "Setiap insan",
       "ada potensi"
@@ -49,8 +49,8 @@
       "gambar": [
         "WA0084"
       ],
-      "teks": "Nama pun Pusat Bahagia",
-      "suara": "Nama pun Pusat Bahagia. Memang bahagia kami berada di sini!"
+      "teks": "Sesuai~dengan~namanya, Pusat~Bahagia",
+      "suara": "Sesuai dengan namanya, Pusat Bahagia. Memang bahagia kami berada di sini!"
     },
     {
       "gambar": [
